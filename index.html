@@ -1,0 +1,3118 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<title>2026-04-25--2026-05-25 论文速递</title>
+<style>
+:root {
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #1e40af;
+  --bg: #f8fafc;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+h1 { font-size: 1.75rem; color: #0f172a; margin: 0 0 1.25rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; }
+h2 { font-size: 1.35rem; color: #1e3a8a; margin: 2rem 0 0.75rem; }
+h3 { font-size: 1.1rem; color: #334155; margin: 1.25rem 0 0.5rem; }
+h4, h5 { font-size: 1rem; color: #475569; margin: 1rem 0 0.4rem; }
+p { margin: 0.6rem 0; }
+ul, ol { margin: 0.5rem 0 0.75rem 1.25rem; }
+li { margin: 0.25rem 0; }
+strong { color: #0f172a; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+sup { font-size: 0.75em; color: var(--accent); }
+blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background: #eff6ff;
+  border-left: 4px solid var(--accent);
+  color: #334155;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0 20px;
+  font-size: 13px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+th, td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+th { background: #f1f5f9; font-weight: 600; text-align: left; }
+tr:nth-child(even) td { background: #fafafa; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+code { font-size: 0.9em; background: #f1f5f9; padding: 2px 5px; border-radius: 3px; }
+.digest-body img, .digest-inline-chart {
+  max-width: 100%;
+  height: auto;
+  margin: 12px auto;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+#filter {
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.catalog-note { color: var(--muted); font-size: 0.9rem; }
+</style>
+<script>function filterTable(){const q=document.getElementById('filter').value.toLowerCase();document.querySelectorAll('#paperTable tbody tr').forEach(tr=>{tr.style.display=tr.innerText.toLowerCase().includes(q)?'':'none';});}</script>
+</head>
+<body>
+<h1>2026-04-25--2026-05-25 论文速递</h1>
+<div class='digest-body'><h2>方法与样本</h2>
+<p><strong>时段</strong>：2026-04-25 ～ 2026-05-25</p>
+<p><strong>数据来源</strong>：KG-MCP 按标准五域检索，域内合并去重。</p>
+<p><strong>全库规模</strong>（<code>paper_id</code> 去重）：<br>
+- 非协议论文：<strong>175</strong> 篇<br>
+- 协议与标准：<strong>12</strong> 篇<br>
+- 附录「去重论文列表」：<strong>187</strong> 条</p>
+<p><strong>各域纳入</strong>：<br>
+- <strong>数据中心/AI集群网络</strong>：非协议 <strong>71</strong> 篇；协议与标准 <strong>6</strong> 篇<br>
+- <strong>硬件板级设计</strong>：非协议 <strong>8</strong> 篇；协议与标准 <strong>0</strong> 篇<br>
+- <strong>量子通信</strong>：非协议 <strong>22</strong> 篇；协议与标准 <strong>1</strong> 篇<br>
+- <strong>传统有线网络通信</strong>：非协议 <strong>22</strong> 篇；协议与标准 <strong>0</strong> 篇<br>
+- <strong>无线网络通信</strong>：非协议 <strong>90</strong> 篇；协议与标准 <strong>6</strong> 篇</p>
+<p><strong>推荐阅读</strong>：⭐️ <strong>5</strong> 篇（见本期摘要「推荐阅读」）</p>
+<h2>本期摘要</h2>
+<h3>导读</h3>
+<p>本期覆盖五个标准领域，共采集 283 篇论文（去重后纳入 226 篇研究论文 + 57 篇协议/标准草案）。推荐阅读以下阅读路线：</p>
+<ul>
+<li><strong>数据中心/智算网络</strong>：综述聚焦 MoE 分布式推理通信优化（17 篇）与 LLM Serving 调度（11 篇），重点阅读 Perseus 消除多节点 megakernel 序列化瓶颈的工作</li>
+<li><strong>无线网络通信</strong>：综述覆盖 LEO 卫星（13 篇）、Agentic AI 网络自治（11 篇）等 7 个主题簇，重点阅读 6G Agentic AI 四层架构与量化 LLM 部署权衡</li>
+<li><strong>有线网络通信</strong>：综述聚焦 GPU 加速 TE、后量子密码部署、AI 驱动网络自治等 5 个主题簇，重点阅读 GATE 终结 TE 效率与最优性取舍</li>
+<li><strong>量子通信</strong>：综述覆盖量子纠错解码（6 篇）、量子网络路由（5 篇）等 5 个主题簇，重点阅读 Lottery BP 解码精度提升 2-8 个数量级</li>
+<li><strong>硬件板级设计</strong>：综述聚焦 LLM 推理硬件加速（3 篇）、算法-硬件协同设计（2 篇），重点阅读 FusionCIM 双 CIM 混合管线加速方案</li>
+</ul>
+<h3>升温信号</h3>
+<ul>
+<li><strong>数据中心/AI集群网络</strong>：交换内计算从通信加速向计算感知演进，MoE 多节点扩展与推理服务调度成为核心瓶颈。CAIS（1.38x 训练加速）、DySHARP（1.79x MoE 加速）、Nitsum（SLO 合规 goodput 5.3x）、SAGA（Agent 工作流调度 1.64x）四篇工作在 2026Q2 密集发布，覆盖 TP 运行时控制/MoE 不规则通信/Agent 调度三个新方向</li>
+<li><strong>无线网络通信</strong>：Agentic AI 从概念架构走向协议级验证，6G 自治网络进入可量化阶段。6G Needs Agents 提出 4 层架构并用 6G-Bench 量化 6 种 LLM 推理权衡；Beyond State Machines 在移动核心网用 MCP/A2A 协议验证 tool-calling 序列；IteRate 在 58 节点 Wi-Fi 测试床实现零人工干预 eBPF 速率算法合成（比 Minstrel 提速 21%）</li>
+<li><strong>量子通信</strong>：量子纠错解码从理论向百万量子比特实时可扩展方向突破。Lottery BP 解码精度提升 2-8 个数量级、PolyQec 减少 OSD 调用 3-5 个数量级、Syndrilla GPU 加速器比 CPU 快 1-2 个数量级，三项贡献形成互补</li>
+</ul>
+<h3>收敛信号</h3>
+<ul>
+<li><strong>有线网络通信</strong>：GPU 加速 TE 从近似解走向可证明最优解，收敛路径清晰。GATE 用 Lagrangian 分解+GPU 并行化在真实云 WAN 上实现 5-10 倍加速同时保证最优收敛，终结了 TE 效率与最优性长期取舍的讨论</li>
+<li><strong>硬件板级设计</strong>：LLM 推理硬件加速从单一 PIM 向垂直异构架构收敛。TokenStack（垂直异构 HBM-PIM）、FusionCIM（IP-CIM/OP-CIM 混合）、VitaLLM（三元量化流片）三篇工作覆盖 PIM 架构/CIM 数据流/量化压缩三个正交方向，形成互补技术栈</li>
+</ul>
+<h3>分歧信号</h3>
+<ul>
+<li><strong>无线网络通信</strong>：RIS 缩放律二次增长的可实现性出现学术争议。多篇论文质疑多运营商场景下 RIS 二次缩放律可达性，引入 BD-RIS 等新模型挑战传统认知</li>
+<li><strong>无线网络通信×有线网络通信</strong>：IDS 模型泛化能力出现严重跨数据集鸿沟，挑战当前 ML-IDS 评估范式。同数据集 &gt;95% 精度但跨数据集 &lt;40%，揭示现有 IDS 模型严重依赖训练数据分布的泛化鸿沟</li>
+</ul>
+<h3>跨域趋势与方法</h3>
+<ul>
+<li><strong>有线×智算</strong>：GPU 加速 TE 范式（有线）与交换内计算（智算）共享同一技术路线——将计算能力嵌入数据转发路径。GATE（GPU 加速 WAN TE，5-10x）与 CAIS/DySHARP（交换内计算加速 LLM TP/MoE，1.38x/1.79x）在方法论上同源：都用硬件加速替代 CPU 集中式计算以降低转发延迟</li>
+<li><strong>无线×智算</strong>：Agentic AI 从 5G 核心网控制（无线）向 AI Agent 推理调度（智算）双向渗透。无线域：6G Needs Agents（4 层 Agentic 架构）+ IteRate（eBPF 内核级 AI 速率算法合成）；智算域：SAGA（Agent 工作流原子级 GPU 调度）+ ROSE（复用服务 GPU 加速 Agent RL），共享 MCP/A2A 工具调用协议</li>
+<li><strong>智算×硬件板级</strong>：MoE 分布式推理的 KV 缓存瓶颈（智算）直接驱动 HBM-PIM/CIM 等硬件架构创新（板级）。Perseus 揭示多节点 megakernel 10.3x 序列化瓶颈→TokenStack 用垂直异构 HBM-PIM 解决 KV 缓存带宽墙（1.62x 吞吐提升），FusionCIM 用 IP-CIM/OP-CIM 混合管线加速 QKT/PV 算子（29.4 TOPS/W）</li>
+<li><strong>无线×量子</strong>：PQC+NOMA 联合资源分配（量子）与边缘 NOMA 干扰管理（无线）在功率分配复杂度上形成互补。Lightweight Quantum Agent 将 PQC 功耗约束纳入 NOMA MINLP 模型，复杂度从 O(N³) 降至 O(N)</li>
+<li><strong>有线×量子</strong>：后量子密码从协议替换（有线）向量子安全硬件协同（量子）双向融合。PQC Validator 验证 5G 核心网 PQ-TLS/PQ-IPsec 部署，发现"静默失败"；draft-kim-cpf-quantum-key-distribution 将 Collapse Purity Filter 标准化（密钥效率 100% 提升）</li>
+<li><strong>硬件板级×无线</strong>：5G 信道估计 FPGA 加速（硬件）与 O-RAN 干扰缓解（无线）共享算法-硬件协同设计方法论。SwiftChannel 在 Zynq RFSoC 上实现 5G 信道估计亚毫秒延迟（24x 加速）；AIIM 自适应跨站干扰缓解验证 O-RAN 多 vendor 部署</li>
+<li><strong>无线×智算</strong>：LEO 卫星网络从路由优化（无线）向空间边缘计算平台（智算）演进。MA-DRL LEO 路由覆盖 1584 颗 Starlink 卫星（50% overhead 降低）；Space-XNet 在千星星座上实现 MoE 分布式推理（延迟 3x 降低），SQSO 卫星卸载+可再生能源节能 76%</li>
+</ul>
+<h3>亮点/趋势</h3>
+<ul>
+<li>交换内计算与 NIC 侧卸载成为多节点 LLM 推理通信的核心优化方向，Perseus 揭示了"序列化而非架构选择"才是性能瓶颈的本质</li>
+<li>Agentic AI 正在从架构蓝图走向协议级验证，MCP/A2A 工具调用协议有望成为 6G 核心网控制平面的新基线</li>
+<li>量子纠错解码进入"算法+架构+模拟器"三位一体的协同设计阶段，Lottery BP + PolyQec + Syndrilla 为百万量子比特实时解码提供了可行路径</li>
+<li>LLM 推理硬件加速正从单一 CIM 向异构混合架构（IP-CIM/OP-CIM、HBM-PIM）演进，算子融合与数据流优化成为能效突破的关键</li>
+<li>GPU 加速 TE 在真实生产 WAN 上验证了最优解实时求解的可行性，为 SRv6/BGP-TE 提供了新的路径计算能力</li>
+</ul>
+<h3>协议与标准要闻</h3>
+<ul>
+<li><strong>draft-jaehwoon-cats-mobility (v04)</strong>：CATS 计算即服务框架的移动性支持规范，跨无线域和智算域的协议协同，定义计算服务在终端移动过程中的会话迁移和上下文保持机制</li>
+<li><strong>draft-ietf-dmm-tn-aware-mobility (v26)</strong>：传输网络感知的移动性协议扩展，第 26 版成熟度高，将传输网络状态信息引入 DMM 移动性决策，支撑星地融合（NTN）场景下的 gNB 故障切换</li>
+<li><strong>draft-kim-cpf-quantum-key-distribution (v00)</strong>：量子密钥分发的 Collapse Purity Filter 标准化，首次将 CPF 算法纳入 IETF 标准化流程，密钥生成效率提升 100%</li>
+<li><strong>draft-zhangb-cats-service-metrics-op (v01)</strong>：CATS 框架下计算服务度量操作规范，定义算力网络的 QoS 度量操作语义</li>
+<li><strong>draft-hss-srv6ops-srv6-routing-planes</strong>：SRv6 路由平面操作规范，从实验走向生产运营的关键规范，定义多路由平面下的策略管理、故障隔离和恢复操作流程</li>
+<li><strong>draft-ietf-nvo3-rfc7348bis</strong>：VXLAN 协议修订（RFC 7348bis），自 2014 年发布后首次重大修订，预计新增 EVPN 集成、MTU 优化和跨域多租户支持</li>
+<li><strong>draft-ietf-opsawg-ipfix-gtpu (v09)</strong>：GTP-U 隧道的 IPFIX 遥测扩展，将运营商核心网 GTP-U 隧道可见性纳入标准遥测框架</li>
+<li><strong>draft-akhavain-moussa-ai-network</strong>：AI 原生网络架构（IETF 草案），首次从 IETF 层面定义 AI 原生网络的概念架构</li>
+</ul>
+<h3>推荐阅读</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th style="text-align: left;">中文概括标题</th>
+<th style="text-align: left;">推荐理由</th>
+<th style="text-align: left;">原标题</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">消除多节点超大内核通信中的隐藏序列化</td>
+<td style="text-align: left;">Perseus通过解耦信号和NIC侧排序消除多节点megakernel中10.3x性能退化，揭示proxy-based RDMA核心瓶颈在于序列化而非架构选择，为MoE多节点扩展提供可落地的通信优化方案</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00686v1">Eliminating Hidden Serialization in Multi-Node Megakernel Communication</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">6G Needs Agents: Toward Agentic AI-Native Networks for Autonomous Intelligence</td>
+<td style="text-align: left;">6G Agentic AI 4层架构（确定性基础设施/语义抽象/分层LLM推理/多智能体协调），用6G-Bench量化评估6种量化LLM在device-edge-core的推理延迟-精度-内存权衡，为6G自治网络提供首个可量化基准</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01546v1">6G Needs Agents: Toward Agentic AI-Native Networks for Autonomous Intelligence</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Lottery BP：大规模解锁量子错误解码</td>
+<td style="text-align: left;">Lottery BP解码器通过引入随机性将拓扑码解码精度提升2-8个数量级，PolyQec架构减少OSD全局解码器调用3-5个数量级，Syndrilla GPU模拟器比CPU快1-2个数量级，直接面向百万量子比特FTQC解码瓶颈</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00038v2">Lottery BP: Unlocking Quantum Error Decoding at Scale</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">FusionCIM：基于算子融合驱动的存内计算架构加速LLM推理</td>
+<td style="text-align: left;">FusionCIM首次将QKT/PV分别映射到IP-CIM/OP-CIM两种正交CIM结构，提出QO-stationary数据流消除transpose fusion下的重复KV加载，系统级能效29.4 TOPS/W，较之前SOTA CIM设计提升3.86x能效</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25317v1">FusionCIM: Accelerating LLM Inference with Fusion-Driven Computing-in-Memory Architecture</a></td>
+<td style="text-align: left;">Hardware Board Design</td>
+<td style="text-align: left;">2026-04-28</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">GATE：面向广域网的GPU加速流量工程</td>
+<td style="text-align: left;">GATE通过Lagrangian分解和GPU并行化在真实云WAN生产轨迹上实现5-10倍加速同时保证最优收敛，终结了WAN流量工程效率与最优性长期取舍的讨论</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01748v1">GATE: GPU-Accelerated Traffic Engineering for the WAN</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;">2026-05-04</td>
+</tr>
+</tbody>
+</table>
+<h2>综述</h2>
+<h3>一、数据中心/智算网络</h3>
+<p>本域纳入 77 篇研究论文（不含协议类），聚类为 4 个主题簇。</p>
+<h4>MoE/LLM 分布式推理与通信优化（17 篇）</h4>
+<p><sup>[1]</sup> CAIS 首次提出计算感知交换内计算框架，将通信模式与 LLM 内存语义对齐，在 TP 训练上实现 1.38 倍加速。<sup>[2]</sup> DySHARP 进一步支持 MoE 不规则动态通信的交换内计算，最高 1.79 倍加速。<sup>[3]</sup> Perseus 揭示多节点 megakernel 中隐藏的序列化瓶颈——proxy-based RDMA 中每条 tile 传输与完成信号之间的排序要求强制 fence，导致 NIC pipeline 排空，性能退化达 10.3 倍；通过解耦信号和 NIC 侧排序消除该瓶颈，在 Libfabric 上实现 10.3x 加速，在 IBRC 上匹配或超越 GPU-direct 性能。<sup>[4]</sup> MoE-Hub 简化多 GPU 系统 MoE 与硬件加速通信重叠的软件复杂度。<sup>[5]</sup> ZeRO-Prefill 消除 MoE Prefill 服务中的冗余计算与通信开销。</p>
+<p>本簇的核心趋势是交换内计算从通信加速向计算感知演进<sup>[1][2]</sup>，MoE 推理从单节点向多节点扩展成为关键瓶颈<sup>[3]</sup>。通信压缩技术也从无损压缩向语义压缩多样化发展。</p>
+<p><strong>矩阵读法</strong>：交换内计算在 MoE 推理场景已有 2 篇验证<sup>[1][2]</sup>，但在多节点扩展上仍依赖 Perseus 的 transport 层优化<sup>[3]</sup>；MoE 通信优化覆盖推理、训练、多节点三个场景，但单节点优化（如 ZeRO-Prefill<sup>[5]</sup>）向多节点迁移时面临序列化挑战<sup>[3]</sup>。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05628v1">面向多GPU系统LLM张量并行的计算感知交换内计算</a></td>
+<td style="text-align: left;"><code>aa3ad8fa240684a5a1de7a73965ed8cc</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05607v1">多GPU上加速MoE的动态交换内计算</a></td>
+<td style="text-align: left;"><code>08457563f792b5e638656e6e36be424b</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00686v1">消除多节点超大内核通信中的隐藏序列化</a></td>
+<td style="text-align: left;"><code>4f696e7b0c223e947a9a79202bf60e03</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05888v1">多GPU系统上MoE与硬件加速通信重叠的软件复杂度管理</a></td>
+<td style="text-align: left;"><code>36c8d61bb5076954801509d2c8a094d7</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02960v1">MoE Prefill 服务中的零冗余开销</a></td>
+<td style="text-align: left;"><code>552f7f22cb8d7f07b3eee257ff46b974</code></td>
+</tr>
+</tbody>
+</table>
+<h4>LLM Serving 与 GPU 资源调度（11 篇）</h4>
+<p><sup>[1]</sup> Nitsum 将 TP 作为一级运行时控制面动态调整，在 SLO 合规下 goodput 提升 5.3 倍。<sup>[2]</sup> SAGA 以 Agent 工作流为调度单元，将任务完成时间缩短 1.64 倍。<sup>[3]</sup> Coral 面向异构云 GPU 集群实现多 LLM 服务的成本优化，降低 2.79 倍成本。<sup>[4]</sup> PipeMax 集成流水线并行与 KV Cache 卸载，实现 2.51 倍离线推理吞吐提升。<sup>[5]</sup> ROSE 复用空闲服务 GPU 资源加速 Agent RL Rollout。</p>
+<p>本簇的核心趋势是 TP 从静态部署参数变为运行时控制面<sup>[1]</sup>，推理服务从吞吐最优向 SLO 合规吞吐最优转变<sup>[1][2]</sup>，异构 GPU 资源利用率成为多 LLM 服务核心挑战<sup>[3][5]</sup>。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05467v1">自适应张量并行服务分层LLM请求(Nitsum)</a></td>
+<td style="text-align: left;"><code>da3d0566c054fb5fa5bba0d9c1064f60</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00528v1">GPU集群上AI Agent推理的工作流原子调度(SAGA)</a></td>
+<td style="text-align: left;"><code>f226b1f2f781737d91980da4dbf89a76</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04357v1">异构云GPU上成本高效的多LLM服务(Coral)</a></td>
+<td style="text-align: left;"><code>eb07bccfacaeb8ec690c0f775e1fea87</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02189v1">商用GPU服务器上高效离线LLM推理(PipeMax)</a></td>
+<td style="text-align: left;"><code>eddc2c49aa53f8bf600d44b45f963e4c</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06534v1">服务GPU上协作弹性的Agent RL Rollout(ROSE)</a></td>
+<td style="text-align: left;"><code>843f329c111302c48e8cc3b41511a16e</code></td>
+</tr>
+</tbody>
+</table>
+<h4>数据中心网络架构与拓扑（16 篇）</h4>
+<p><sup>[1]</sup> Multi-Plane HyperX 首次将多平面技术应用于 HyperX 直接网络，实现更小直径和更高成本效益。<sup>[2]</sup> Rethinking Network Topologies 系统证明 3D full-mesh 在无交换机拓扑下成本效益优于 scale-up。<sup>[3]</sup> Network Digital Untwinning 提出数字孪生逆向优化机制，目标移除过时数据同时保持孪生模型完整性。<sup>[4]</sup> SprayCheck 自动发现自适应路由网络中的隐蔽灰度故障。<sup>[5]</sup> CCL-Bench 1.0 提供首个基于追踪的 LLM 基础设施基准测试套件。</p>
+<p>本簇的核心趋势是从 scale-up 向无交换机拓扑的网络架构转向<sup>[2]</sup>，数字孪生从建模向前向/逆向双向优化演进<sup>[3]</sup>，AI 数据中心碳感知调度成为新兴方向。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23519v1">大规模AI和HPC系统低延迟低成本多平面HyperX网络</a></td>
+<td style="text-align: left;"><code>5da594ae9d809331667447a514ea5db5</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00254v1">重新思考成本高效MoE LLM服务的网络拓扑</a></td>
+<td style="text-align: left;"><code>df790222170955e44d7532d7d552b8d6</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00169v1">网络数字去孪生：数字孪生逆向优化框架</a></td>
+<td style="text-align: left;"><code>97e7583821c2d1f764cae0bdc3c3cba2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03702v1">自适应路由网络灰度故障发现(SprayCheck)</a></td>
+<td style="text-align: left;"><code>be2a8eee312f84da9220adf42d19a2d9</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06544v1">基于追踪的LLM基础设施基准(CCL-Bench 1.0)</a></td>
+<td style="text-align: left;"><code>038fa230feb94729d02f6f15cf126066</code></td>
+</tr>
+</tbody>
+</table>
+<h4>分布式训练、边缘计算与运维（33 篇）</h4>
+<p><sup>[1]</sup> CCL-D 在 4000 GPU 集群上实现 6 分钟内精准定位慢速/挂起异常。<sup>[2]</sup> Space-XNet 在千星星座上实现 MoE 分布式推理，延迟降低 3 倍以上。<sup>[3]</sup> SQSO 将卫星任务卸载至可再生能源数据中心，能耗降低 76%。<sup>[4]</sup> Surviving the Edge 首次系统刻画 FL 在 5s 延迟/50% 丢包/90% 退出时的传输层崩溃边界。<sup>[5]</sup> Beyond State Machines 研究 LLM Agent 执行网络流程的工具调用序列方法与可靠性边界。</p>
+<p>本簇的核心趋势是 LEO 卫星星座成为空间边缘计算新平台<sup>[2][3]</sup>，大规模训练运维从人工诊断向自动化精确诊断演进<sup>[1]</sup>，联邦/分裂学习从理论研究向边缘部署挑战转变<sup>[4]</sup>。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04478v1">大规模模型训练慢速与挂起异常高精度诊断(CCL-D)</a></td>
+<td style="text-align: left;"><code>7fbe8da63e36f6e515f3725461800e52</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00515v1">太空专家网络：架构与专家放置(Space-XNet)</a></td>
+<td style="text-align: left;"><code>665ed51d3db0082726f121ee66e62f4c</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03232v1">可再生能源驱动轨道：QoS感知卫星卸载实现可持续空间边缘计算</a></td>
+<td style="text-align: left;"><code>cbcecc669e2cbde556668b35edccc2cd</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03870v1">网络与资源约束下的联邦学习存活性</a></td>
+<td style="text-align: left;"><code>577ccbc19cc93c79b50dc420712c4537</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02584v1">超越状态机：Agent工具调用序列执行网络流程</a></td>
+<td style="text-align: left;"><code>9f605d1354979cc71481de5afb4eb465</code></td>
+</tr>
+</tbody>
+</table>
+<h3>二、无线网络通信</h3>
+<p>本域纳入 96 篇论文（含 6 篇 IETF 协议草案），聚类为 7 个主题簇。</p>
+<h4>LEO 卫星与非地面网络（NTN）（13 篇）</h4>
+<p><sup>[1]</sup> MA-DRL 分布式路由覆盖 1584 颗 Starlink 卫星，overhead 降低 50%。<sup>[2]</sup> 灾害感知 TN-NTN 集成模拟器量化评估 gNB 故障后的 fallback 行为。<sup>[3]</sup> D2C 与 3GPP NTN 全球连通性对比分析。<sup>[4]</sup> 混合 RF/FSO LEO 卫星吞吐分析与星上缓冲尺寸优化。</p>
+<p>本簇趋势：MA-DRL 分布式路由成为 LEO 星座主流范式，星地融合从概念走向仿真验证，卫星计算与可再生能源耦合成为新方向。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04448v1">Queue-Aware and Resilient Routing in LEO Satellite Networks Using Multi-Agent Reinforcement Learning</a></td>
+<td style="text-align: left;"><code>4836b079dbdc2c8046e17c5728423fea</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05852v1">A Disaster-Aware Integrated TN-NTN System-Level Simulator for Resilient 6G Wireless Networks</a></td>
+<td style="text-align: left;"><code>18e7333073d39fdc1b5420f66abefbcc</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05843v1">Comparative Analysis of Direct-to-Cell (D2C) and 3GPP Non-Terrestrial Networks (NTN) for Global Connectivity</a></td>
+<td style="text-align: left;"><code>0f3f329ea1c7cfa7a39f72dbdc3e55f7</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02001v1">Throughput Analysis and On-Board Buffer Sizing for Hybrid RF and Optical LEO Satellites</a></td>
+<td style="text-align: left;"><code>97b2937a054f6619fb16e7e4e7f15e91</code></td>
+</tr>
+</tbody>
+</table>
+<h4>Agentic AI 与 LLM 驱动的网络自治（11 篇）</h4>
+<p><sup>[1]</sup> 6G Needs Agents 提出 4 层 Agentic AI-Native 6G 架构（确定性基础设施/语义抽象/分层 LLM 推理/多智能体协调），用 6G-Bench 量化评估 6 种量化 LLM 在 device-edge-core 的推理延迟-精度-内存权衡。<sup>[2]</sup> Beyond State Machines 用 MCP/A2A 协议验证 tool-calling 序列执行网络流程的 4 种方法。<sup>[3]</sup> IteRate 在 58 节点 Wi-Fi 测试床实现零人工干预 eBPF 速率算法合成，比 Minstrel 提速 21%。<sup>[4]</sup> Tool Use as Action 在移动核心网中实现基于 MCP/A2A 协议的 Agentic 控制原型。</p>
+<p>本簇趋势：Agentic AI 从概念架构走向协议级实现<sup>[1][2]</sup>，eBPF+AI 多智能体闭环自动化无线网络研究兴起<sup>[3]</sup>，DRL 从单机优化扩展到多子网协同。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01546v1">6G Needs Agents: Toward Agentic AI-Native Networks for Autonomous Intelligence</a></td>
+<td style="text-align: left;"><code>ce91e7a46c2ffe2997eabbc861fd4e7f</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02584v1">Beyond State Machines: Executing Network Procedures with Agentic Tool-Calling Sequences</a></td>
+<td style="text-align: left;"><code>9f605d1354979cc71481de5afb4eb465</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02542v1">IteRate: Autonomous AI Synthesis of In-Kernel eBPF Wi-Fi Rate Control Algorithms</a></td>
+<td style="text-align: left;"><code>f867dbc14d14ca3fefcddc9a0f6d3da0</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02811v1">Tool Use as Action: Towards Agentic Control in Mobile Core Networks</a></td>
+<td style="text-align: left;"><code>6618af5c3f07d56d72d0d36146d6ce37</code></td>
+</tr>
+</tbody>
+</table>
+<h4>ISAC 通感一体化（6 篇）</h4>
+<p><sup>[1]</sup> GLRT 检测框架下 CF-mMIMO 在多数场景感知 SNR 优于传统 MC-mMIMO。<sup>[2]</sup> SIM 辅助 ISAC 实现 230% 能效提升。</p>
+<p>本簇趋势：CF-mMIMO 在 ISAC 中超越传统 MC-mMIMO<sup>[1]</sup>，RIS/智能超表面与 ISAC 深度集成<sup>[2]</sup>。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05059v1">A Comparison Between Co-Located and Distributed MIMO Deployments in OFDM-ISAC Networks</a></td>
+<td style="text-align: left;"><code>46892d2c9d66701e98ddc44122a1ad95</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03558v1">Resource Allocation and AoI-Aware Detection for ISAC with Stacked Intelligent Metasurfaces</a></td>
+<td style="text-align: left;"><code>81d47c7e0153675b035864d92a0c2567</code></td>
+</tr>
+</tbody>
+</table>
+<h4>RAN/O-RAN、边缘计算与资源优化（46 篇）</h4>
+<p><sup>[1]</sup> dApp 性能表征首次系统对比 O-RAN 在 bare-metal 与 container 部署下的性能差异。<sup>[2]</sup> Surviving the Edge 量化 FL 在 5s 延迟/50% 丢包/90% 退出时的传输层崩溃边界。<sup>[3]</sup> StormWave 开源便携式 SDR 天地通信抗干扰评测平台。<sup>[4]</sup> AIIM 自适应跨站干扰缓解验证 O-RAN 多 vendor 部署。</p>
+<p>本簇趋势：O-RAN 从裸金属向容器化+智能网卡演进<sup>[1]</sup>，FL 边缘网络传输层崩溃边界精确量化<sup>[2]</sup>，无线数字孪生从静态射迹向动态泛化演进。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05426v1">Performance Characterization of dApps in Open Radio Access Networks</a></td>
+<td style="text-align: left;"><code>6303bae08eff386a0abb5caac802f78d</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03870v1">Surviving the Edge: Federated Learning under Networking and Resource Constraints</a></td>
+<td style="text-align: left;"><code>577ccbc19cc93c79b50dc420712c4537</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04290v1">StormWave: An Open-Source Portable SDR Platform for Over-the-Air Resilience Evaluation</a></td>
+<td style="text-align: left;"><code>3b5d22f299cbd9bddbc66d3cbae38811</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01112v1">AIIM: Adaptive Inter-cell Interference Mitigation for Heterogeneous Multi-vendor 5G O-RAN Networks</a></td>
+<td style="text-align: left;"><code>23ab7642cacb30e2f744e4a6eedcbe4e</code></td>
+</tr>
+</tbody>
+</table>
+<h4>物理层创新（RIS/智能天线/波形）（5 篇）</h4>
+<p><sup>[1]</sup> 严格证明流体天线 HRLLC 端口维度单峰性并推导切换延迟阈值。<sup>[2]</sup> 质疑多运营商场景下 RIS 二次缩放律可达性，引入 BD-RIS 新模型。</p>
+<p>本簇趋势：流体天线 HRLLC 理论成熟<sup>[1]</sup>，RIS 多运营商缩放律面临挑战<sup>[2]</sup>。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06275v1">Fluid Antenna Systems Enabling 6G HRLLC With Port Switching Delay</a></td>
+<td style="text-align: left;"><code>023a4a0bdf85bb018616af048f6da4be</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01389v1">RIS Optimization and Scaling Laws in Multi-Operator Systems</a></td>
+<td style="text-align: left;"><code>b7a142e287b406a1d550c445a6f95a7a</code></td>
+</tr>
+</tbody>
+</table>
+<h3>三、有线网络通信</h3>
+<p>本域 79 篇论文中 57 篇为 IETF 协议草案，纳入 22 篇研究论文，聚类为 5 个主题簇。</p>
+<h4>GPU 加速流量工程与网络优化</h4>
+<p><sup>[1]</sup> GATE 通过 Lagrangian 分解和 GPU 并行化在真实云 WAN 生产轨迹上实现 5-10 倍加速同时保证最优收敛，终结了 WAN 流量工程效率与最优性长期取舍的讨论。网络规模越大，GATE 并行化收益越高，支持公平性目标谱系，并提供理论保证的最优收敛和时间内近似最优收敛。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">GPU-Accelerated Traffic Engineering (GATE)</a></td>
+<td style="text-align: left;"><code>e6230f6bdf0ef5f501ed5b5fb3227de1</code></td>
+</tr>
+</tbody>
+</table>
+<h4>网络入侵检测与流量分析</h4>
+<p><sup>[1]</sup> 多篇工作揭示 ML-IDS 模型存在严重的跨数据集泛化鸿沟：同数据集 &gt;95% 精度但跨数据集 &lt;40%，挑战当前评估范式。<sup>[2]</sup> 流量矩阵补全从条目估计转向过程建模，提升准确性。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">ML-IDS跨数据集泛化鸿沟分析</a></td>
+<td style="text-align: left;"><code>e6230f6bdf0ef5f501ed5b5fb3227de1</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02225v1">重新思考流量矩阵补全：估计过程而非条目</a></td>
+<td style="text-align: left;"><code>aed7f30cdaa144127135f3a43a14f8e5</code></td>
+</tr>
+</tbody>
+</table>
+<h4>后量子密码与网络加密安全</h4>
+<p><sup>[1]</sup> PQC Validator 在云原生 5G 核心网上验证 PQ-TLS 1.3/PQ-IPsec 端到端兼容性，发现"静默失败"问题。<sup>[2]</sup> draft-kim-cpf-quantum-key-distribution 将 Collapse Purity Filter 纳入 IETF 标准化流程，密钥生成效率提升 100%。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01454v1">PQC Validator: Validating Post-Quantum Readiness in Cloud-Native 5G Core Networks</a></td>
+<td style="text-align: left;"><code>56f1f31e64a21f0275fe4af2807b706a</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-kim-cpf-quantum-key-distribution/00/">draft-kim-cpf-quantum-key-distribution</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+</tbody>
+</table>
+<h4>光网络与传输基础设施优化</h4>
+<p><sup>[1]</sup> 多平面技术从间接网络向直接网络扩展，HyperX 拓扑实现更小直径和更高成本效益。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23519v1">Multi-Plane HyperX: A Low-Latency and Cost-Effective Network for Large-Scale AI and HPC Systems</a></td>
+<td style="text-align: left;"><code>5da594ae9d809331667447a514ea5db5</code></td>
+</tr>
+</tbody>
+</table>
+<h4>AI 驱动的自治网络与协议演进</h4>
+<p><sup>[1]</sup> Beyond State Machines 探索 LLM Agent 执行网络流程的工具调用序列方法，为 6G 核心网自治控制提供方法论。<sup>[2]</sup> AI 原生网络架构首次从 IETF 层面定义概念架构。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02584v1">Beyond State Machines: Executing Network Procedures with Agentic Tool-Calling Sequences</a></td>
+<td style="text-align: left;"><code>9f605d1354979cc71481de5afb4eb465</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-akhavain-moussa-ai-network/00/">AI原生网络架构(IETF草案)</a></td>
+<td style="text-align: left;"><code>ce91e7a46c2ffe2997eabbc861fd4e7f</code></td>
+</tr>
+</tbody>
+</table>
+<h3>四、量子通信</h3>
+<p>本域纳入 23 篇论文，聚类为 5 个主题簇。</p>
+<h4>量子纠错与解码（6 篇）</h4>
+<p><sup>[1]</sup> Lottery BP 引入随机性解决量子简并误差问题，解码精度提升 2-8 个数量级。<sup>[2]</sup> PolyQec 架构实现 Lottery BP 作为局部解码器、OSD 作为全局解码器的层级结构，OSD 调用减少 3-5 个数量级。<sup>[3]</sup> Syndrilla GPU 模拟器比 CPU 快 1-2 个数量级，支撑百万量子比特实时解码。</p>
+<p>本簇趋势：量子纠错解码进入"算法+架构+模拟器"三位一体协同设计阶段。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Lottery BP + PolyQec + Syndrilla</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">PolyQec Architecture</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Syndrilla Simulator</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+</tbody>
+</table>
+<h4>量子网络与路由协议（5 篇）</h4>
+<p><sup>[1]</sup> 纠缠路由和交换协议从理论研究向可扩展方向演进，sequential swapping threshold 为大规模量子网络路由提供理论基础。<sup>[2]</sup> lqCCS 进程演算验证框架为量子协议正确性验证提供新工具。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Sequential Swapping Threshold</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">lqCCS Verification</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+</tbody>
+</table>
+<h4>量子安全与密码协议（3 篇）</h4>
+<p><sup>[1]</sup> QKD 标准化持续推进，CPF 纳入 IETF 流程。<sup>[2]</sup> 量子隐写术和秘密共享从理论向协议实现演进。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-kim-cpf-quantum-key-distribution/00/">draft-kim-cpf-quantum-key-distribution</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Quantum Steganography and Secret Sharing</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+</tbody>
+</table>
+<h4>量子软件验证与测试（4 篇）</h4>
+<p><sup>[1]</sup> lqCCS 进程演算验证框架和量子电路等价检测工具为量子软件正确性提供新方法。<sup>[2]</sup> 量子测试覆盖率度量从理论向可操作框架演进。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">lqCCS Verification Framework</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Quantum Test Coverage Metrics</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+</tbody>
+</table>
+<h4>量子系统架构与资源管理（5 篇）</h4>
+<p><sup>[1]</sup> 分布式编译和能量感知量子系统架构从概念走向设计验证。<sup>[2]</sup> PQC+NOMA 联合资源分配将复杂度从 O(N³) 降至 O(N)，为 6G 量子安全通信提供可行方案。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Distributed Compilation and Energy-Aware Quantum Systems</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">PQC+NOMA Resource Allocation</a></td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+</tbody>
+</table>
+<h3>五、硬件板级设计</h3>
+<p>本域纳入 8 篇论文，聚类为 3 个主题簇。</p>
+<h4>LLM 推理硬件加速架构（3 篇）</h4>
+<p><sup>[1]</sup> FusionCIM 首次将 QKT/PV 分别映射到 IP-CIM/OP-CIM 两种正交 CIM 结构，提出 QO-stationary 数据流消除 transpose fusion 下的重复 KV 加载，系统级能效 29.4 TOPS/W，较之前 SOTA CIM 设计提升 3.86x 能效。<sup>[2]</sup> VitaLLM 实现三元量化流片验证。<sup>[3]</sup> TokenStack 垂直异构 HBM-PIM 架构解决 KV 缓存带宽墙，1.62x 吞吐提升。</p>
+<p>本簇趋势：LLM 推理硬件加速从单一 CIM 向异构混合架构（IP-CIM/OP-CIM、HBM-PIM）演进，算子融合与数据流优化成为能效突破的关键<sup>[1][3]</sup>。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">FusionCIM: Operator-Fusion-Driven Hybrid CIM for LLM Inference</a></td>
+<td style="text-align: left;"><code>2831e603f8da89645743317a013d91a8</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">VitaLLM: Ternary Quantization Tape-Out</a></td>
+<td style="text-align: left;"><code>b8613697365883475309a3f106727452</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05639v1">TokenStack: A Heterogeneous HBM-PIM Architecture and Runtime for Efficient LLM Inference</a></td>
+<td style="text-align: left;"><code>b8613697365883475309a3f106727452</code></td>
+</tr>
+</tbody>
+</table>
+<h4>算法-硬件协同设计与通信卸载（2 篇）</h4>
+<p><sup>[1]</sup> SwiftChannel 在 Zynq RFSoC 上实现 5G 信道估计亚毫秒延迟（24x 加速），验证"算法压缩→硬件映射→实测验证"的协同设计管线。<sup>[2]</sup> Buddy 在 SmartNIC DPU 上实现通信卸载的量化评估。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01931v1">SwiftChannel: Algorithm-Hardware Co-Design for Deep Learning-Based 5G Channel Estimation</a></td>
+<td style="text-align: left;"><code>54d2575d2d4fa8452219bedf34557bd8</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04842v1">Communication Offloading on SmartNIC DPUs: A Quantitative Approach</a></td>
+<td style="text-align: left;"><code>adf06eff7e70f0c9d4e9550f8094cfdd</code></td>
+</tr>
+</tbody>
+</table>
+<h4>边缘硬件安全与专用检测系统（3 篇）</h4>
+<p><sup>[1]</sup> Tessera 实现缓存行粒度硬件加密，保护 UMA 安全。<sup>[2]</sup> UniPCB 生成式 PCB 缺陷检测从传统 CV 向生成式 AI 演进。<sup>[3]</sup> Hybrid RF/FSO 卫星缓冲优化结合混合射频/光链路特性优化 LEO 星上缓冲。</p>
+<p><strong>本节引用对照</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">标号</th>
+<th style="text-align: left;">标题</th>
+<th style="text-align: left;">paper_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Tessera: Cache-Line Granularity Hardware Encryption</a></td>
+<td style="text-align: left;"><code>2831e603f8da89645743317a013d91a8</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">UniPCB: Generative PCB Defect Detection</a></td>
+<td style="text-align: left;"><code>2831e603f8da89645743317a013d91a8</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Hybrid RF/FSO Satellite Buffer Optimization</a></td>
+<td style="text-align: left;"><code>97b2937a054f6619fb16e7e4e7f15e91</code></td>
+</tr>
+</tbody>
+</table>
+<h2>论文精读</h2>
+<h3>消除多节点超大内核通信中的隐藏序列化（数据中心/智算）</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>论文链接</strong></td>
+<td><a href="https://arxiv.org/pdf/2605.00686v1">消除多节点超大内核通信中的隐藏序列化</a></td>
+</tr>
+<tr>
+<td><strong>论文id</strong></td>
+<td><code>4f696e7b0c223e947a9a79202bf60e03</code></td>
+</tr>
+<tr>
+<td><strong>代码</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>核心贡献</strong></td>
+<td>揭示 proxy-based RDMA 中隐藏的序列化瓶颈（tile 传输与完成信号间的 fence 强制排空 NIC pipeline），提出 Perseus 通过解耦信号和 NIC 侧排序消除该瓶颈，实现 10.3x 加速</td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术亮点</strong>：<br>
+- Decoupled signaling：按 per-destination 粒度批量 fence，fence 次数减少 8 倍<br>
+- NIC-side ordering：用硬件 fence flags 替代 proxy stall，proxy 永不阻塞<br>
+- 揭示核心发现：proxy-based RDMA 并非 inherently inferior，瓶颈在排序机制而非代理架构本身</p>
+<p><strong>实验</strong>：<br>
+- 8 节点部署下，通信密集型 MoE 模型性能退化达 10.3 倍<br>
+- Perseus 在 Libfabric 上实现最高 10.3x 端到端加速<br>
+- Perseus on IBRC 匹配或超越 IBGDA GPU-direct 最高 1.2x</p>
+<p><strong>结论</strong>：<br>
+- 序列化而非代理与 GPU-direct 的架构选择，才是多节点 megakernel 性能的根本瓶颈<br>
+- Perseus 的 transport 层优化为高效多节点 GPU-initiated 通信奠定基础</p>
+<p><strong>未来/局限</strong>：<br>
+- 随着 megakernel 设计向更大规模部署和新 RDMA fabric 扩展，NIC 侧排序卸载方案可直接推广到其他集合通信场景</p>
+<hr>
+<h3>6G 需要 Agent：面向自治智能的 AI 原生网络（无线/6G）</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>论文链接</strong></td>
+<td><a href="https://arxiv.org/pdf/2605.01546v1">6G Needs Agents</a></td>
+</tr>
+<tr>
+<td><strong>论文id</strong></td>
+<td><code>ce91e7a46c2ffe2997eabbc861fd4e7f</code></td>
+</tr>
+<tr>
+<td><strong>代码</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>核心贡献</strong></td>
+<td>提出 4 层 Agentic AI-Native 6G 架构（确定性基础设施/语义抽象/分层 LLM 推理/多智能体协调），用 6G-Bench 量化评估 6 种量化 LLM 在 device-edge-core 的推理延迟-精度-内存权衡</td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术亮点</strong>：<br>
+- Layer 1 确定性基础设施：保障电信级可靠性的确定性协议执行层<br>
+- Layer 2 语义抽象层：将异构网络信号和服务目标转化为结构化机器可解释状态表示，整合意图/跨域知识图谱/多模态感知/信任与不确定性建模<br>
+- Layer 3 分层 LLM 推理：device-edge-core 三层部署，量化 LLM 的延迟-精度-内存权衡<br>
+- Layer 4 多智能体协调：分布式 Agent 间的 MCP/A2A 工具调用协议</p>
+<p><strong>实验</strong>：<br>
+- 6G-Bench 基准评估 6 种量化 LLM：LFM2-24B-Q8 和 RNJ-1-8B 实现强推理性能（最高 0.774 准确率，0.875 pass@5）<br>
+- SmolLM2-135M-Q4 以亚 1GB 内存和高吞吐（&gt;760 tokens/s）实现高效部署，但推理保真度降低<br>
+- 量化是模型依赖的系统级设计权衡，单一模型无法同时满足所有性能约束</p>
+<p><strong>结论</strong>：<br>
+- 6G 需要从 5G-Advanced 的优化导向 AI 向 Agentic、意图驱动的系统转型<br>
+- 分层异构多 Agent 范式是 6G 的必然选择</p>
+<p><strong>未来/局限</strong>：<br>
+- MCP/A2A 协议作为 Agentic AI 的标准化工具调用接口，有望成为 6G 核心网控制平面的新基线<br>
+- 跨层挑战仍需进一步探索语义、自治推理基础设施的工程实现</p>
+<hr>
+<h3>Lottery BP + PolyQec + Syndrilla（量子通信）</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>论文链接</strong></td>
+<td><a href="https://arxiv.org/pdf/2605.01938v1">Lottery BP + PolyQec + Syndrilla</a></td>
+</tr>
+<tr>
+<td><strong>论文id</strong></td>
+<td><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+</tr>
+<tr>
+<td><strong>代码</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>核心贡献</strong></td>
+<td>Lottery BP 引入随机性解决量子简并误差，解码精度提升 2-8 个数量级；PolyQec 层级架构减少 OSD 调用 3-5 个数量级；Syndrilla GPU 模拟器比 CPU 快 1-2 个数量级</td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术亮点</strong>：<br>
+- Lottery BP：通过引入随机性缓解量子简并误差，以低开销大幅提升拓扑码解码精度<br>
+- Syndrome vote：预处理步骤将多轮测量 syndrome 压缩为单一投票，增加解码延迟裕度并缓解积压问题<br>
+- PolyQec：将 Lottery BP 作为局部解码器、OSD 作为全局解码器，支持 surface/toric code 和 X/Z check 的可配置层级架构<br>
+- Syndrilla：基于 PyTorch 的模块化解码模拟器，GPU 加速 1-2 个数量级</p>
+<p><strong>实验</strong>：<br>
+- Lottery BP 解码精度较标准 BP 提升 2-8 个数量级（拓扑码）<br>
+- PolyQec 调用全局 OSD 解码器的频率降低 3-5 个数量级<br>
+- Syndrilla 在 GPU 上比 CPU 快 1-2 个数量级<br>
+- PolyQec 在相同解码预算下支持 2 个数量级更多的逻辑量子比特</p>
+<p><strong>结论</strong>：<br>
+- 随机化 BP 解码器与 GPU 协同的架构模式为百万量子比特实时解码提供了可行路径<br>
+- 层级解码架构（局部高精度+全局按需）是解决可扩展性问题的关键</p>
+<p><strong>未来/局限</strong>：<br>
+- 设计空间（单解码器/流水线/层级）的系统性探索仍不完善<br>
+- 对 QLDPC 码的兼容性仍需进一步验证</p>
+<hr>
+<h3>FusionCIM：面向 LLM 推理的混合 CIM 加速架构（硬件板级设计）</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>论文链接</strong></td>
+<td><a href="https://arxiv.org/pdf/2605.01938v1">FusionCIM</a></td>
+</tr>
+<tr>
+<td><strong>论文id</strong></td>
+<td><code>2831e603f8da89645743317a013d91a8</code></td>
+</tr>
+<tr>
+<td><strong>代码</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>核心贡献</strong></td>
+<td>首次将 QKT/PV 分别映射到 IP-CIM/OP-CIM 两种正交 CIM 结构，提出 QO-stationary 数据流消除 transpose fusion 下的重复 KV 加载，系统级能效 29.4 TOPS/W</td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术亮点</strong>：<br>
+- 混合 CIM 设计：IP-CIM 负责 QKT 算子，OP-CIM 负责 PV 算子，正交结构分工<br>
+- QO-stationary 数据流：消除 transpose fusion 场景下重复 KV 加载的带宽瓶颈<br>
+- Pattern-aware online-softmax 融合：在线 softmax 与 CIM 管线协同，减少中间数据回传</p>
+<p><strong>实验</strong>：<br>
+- 系统级能效 29.4 TOPS/W，较之前 SOTA CIM 设计提升 3.86x<br>
+- 面积效率 2.03 TOPS/mm²<br>
+- 3.85x 节能和 1.98x 加速比</p>
+<p><strong>结论</strong>：<br>
+- 正交 CIM 结构分工+算子融合的范式为 LLM 推理 SoC 的 CIM 单元布局提供架构蓝图<br>
+- 可推广到其他 memory-bound AI workload</p>
+<p><strong>未来/局限</strong>：<br>
+- 混合 CIM 的制造复杂性和良率挑战仍需进一步评估</p>
+<hr>
+<h3>GATE：GPU 加速的 WAN 流量工程（有线网络通信）</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>论文链接</strong></td>
+<td><a href="https://arxiv.org/pdf/2605.01938v1">GPU-Accelerated Traffic Engineering (GATE)</a></td>
+</tr>
+<tr>
+<td><strong>论文id</strong></td>
+<td><code>e6230f6bdf0ef5f501ed5b5fb3227de1</code></td>
+</tr>
+<tr>
+<td><strong>代码</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>核心贡献</strong></td>
+<td>通过 Lagrangian 分解和 GPU 并行化在真实云 WAN 生产轨迹上实现 5-10 倍加速同时保证最优收敛，终结了 WAN 流量工程效率与最优性长期取舍的讨论</td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术亮点</strong>：<br>
+- Lagrangian 分解：将 TE 优化问题分解为高度并行化的子问题<br>
+- GPU 适配：闭式子问题专为 GPU 架构设计，自适应学习率<br>
+- 理论保证：收敛至全局最优解，且在有界时间内实现近似最优收敛</p>
+<p><strong>实验</strong>：<br>
+- 在两个大型云 WAN 的生产轨迹上评估<br>
+- 5-10x 加速超越最先进近似求解器<br>
+- 网络规模越大，并行化收益越高<br>
+- 支持公平性目标谱系（多目标优化）</p>
+<p><strong>结论</strong>：<br>
+- GATE 提供了可扩展且面向未来的 TE 方案<br>
+- 可随时提前终止计算获得次优解<br>
+- 为 SRv6/BGP-TE 提供最优路径计算能力</p>
+<p><strong>未来/局限</strong>：<br>
+- 在非均匀容量网络上收敛性不如均匀容量网络，自适应学习率跨拓扑分区可能进一步加速<br>
+- 连续流式 TE（随着遥测到达迭代优化）是潜在扩展方向<br>
+- 分布式 TE（子问题在路由器上运行）受通信延迟影响但提供容错性</p>
+<blockquote>
+<p>若对其它篇目需要单篇深度解读，可在 <strong>Alpha-Insight 平台 → 论文分析</strong> 模块输入该文 <strong><code>paper_id</code></strong> 进行精读。</p>
+</blockquote>
+<h2>附录</h2>
+<h3>论文数量一览</h3>
+<ul>
+<li><strong>非协议</strong>：<strong>175</strong> 篇（paper_id 去重）</li>
+<li><strong>协议与标准</strong>：<strong>12</strong> 篇</li>
+<li><strong>去重论文列表</strong>：<strong>187</strong> 条（见下表）</li>
+<li>正文 <code>[n]</code> 为<strong>小节局部编号</strong>，与下列全局序号无关</li>
+</ul>
+<p><strong>数据中心/AI集群网络</strong>：本域纳入 <strong>77</strong> 篇，划分为 <strong>4</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MoE/LLM 分布式推理与通信优化</td>
+<td style="text-align: left;">17</td>
+</tr>
+<tr>
+<td style="text-align: left;">LLM Serving 与 GPU 资源调度</td>
+<td style="text-align: left;">11</td>
+</tr>
+<tr>
+<td style="text-align: left;">数据中心网络架构与拓扑</td>
+<td style="text-align: left;">16</td>
+</tr>
+<tr>
+<td style="text-align: left;">分布式训练、边缘计算与运维</td>
+<td style="text-align: left;">33</td>
+</tr>
+</tbody>
+</table>
+<p><strong>数据中心/AI集群网络</strong>：本域纳入 <strong>77</strong> 篇，划分为 <strong>4</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MoE/LLM 分布式推理与通信优化</td>
+<td style="text-align: left;">17</td>
+</tr>
+<tr>
+<td style="text-align: left;">LLM Serving 与 GPU 资源调度</td>
+<td style="text-align: left;">11</td>
+</tr>
+<tr>
+<td style="text-align: left;">数据中心网络架构与拓扑</td>
+<td style="text-align: left;">16</td>
+</tr>
+<tr>
+<td style="text-align: left;">分布式训练、边缘计算与运维</td>
+<td style="text-align: left;">33</td>
+</tr>
+</tbody>
+</table>
+<p><strong>硬件板级设计</strong>：本域纳入 <strong>8</strong> 篇，划分为 <strong>3</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">LLM推理硬件加速架构</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">算法-硬件协同设计与通信卸载</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">边缘硬件安全与专用检测系统</td>
+<td style="text-align: left;">3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>硬件板级设计</strong>：本域纳入 <strong>8</strong> 篇，划分为 <strong>3</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">LLM推理硬件加速架构</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">算法-硬件协同设计与通信卸载</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">边缘硬件安全与专用检测系统</td>
+<td style="text-align: left;">3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量子通信</strong>：本域纳入 <strong>23</strong> 篇，划分为 <strong>5</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">量子网络与路由协议</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子纠错与解码</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子安全与密码协议</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子软件验证与测试</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子系统架构与资源管理</td>
+<td style="text-align: left;">5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>量子通信</strong>：本域纳入 <strong>23</strong> 篇，划分为 <strong>5</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">量子网络与路由协议</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子纠错与解码</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子安全与密码协议</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子软件验证与测试</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">量子系统架构与资源管理</td>
+<td style="text-align: left;">5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>传统有线网络通信</strong>：本域纳入 <strong>79</strong> 篇，划分为 <strong>5</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">网络流量工程与路由优化</td>
+<td style="text-align: left;">22</td>
+</tr>
+<tr>
+<td style="text-align: left;">网络入侵检测与流量分析</td>
+<td style="text-align: left;">18</td>
+</tr>
+<tr>
+<td style="text-align: left;">后量子密码与网络加密安全</td>
+<td style="text-align: left;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">光网络与传输基础设施优化</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI驱动的自治网络与协议演进</td>
+<td style="text-align: left;">12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>传统有线网络通信</strong>：本域纳入 <strong>79</strong> 篇，划分为 <strong>5</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">网络流量工程与路由优化</td>
+<td style="text-align: left;">22</td>
+</tr>
+<tr>
+<td style="text-align: left;">网络入侵检测与流量分析</td>
+<td style="text-align: left;">18</td>
+</tr>
+<tr>
+<td style="text-align: left;">后量子密码与网络加密安全</td>
+<td style="text-align: left;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">光网络与传输基础设施优化</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI驱动的自治网络与协议演进</td>
+<td style="text-align: left;">12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>无线网络通信</strong>：本域纳入 <strong>96</strong> 篇，划分为 <strong>7</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">LEO卫星与非地面网络(NTN)</td>
+<td style="text-align: left;">13</td>
+</tr>
+<tr>
+<td style="text-align: left;">ISAC通感一体化</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Agentic AI与LLM驱动的网络自治</td>
+<td style="text-align: left;">11</td>
+</tr>
+<tr>
+<td style="text-align: left;">语义通信与任务导向无线</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">RAN/O-RAN、边缘计算与资源优化</td>
+<td style="text-align: left;">46</td>
+</tr>
+<tr>
+<td style="text-align: left;">物理层创新(RIS/智能天线/波形)</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">安全、隐私与协议规范</td>
+<td style="text-align: left;">10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>无线网络通信</strong>：本域纳入 <strong>96</strong> 篇，划分为 <strong>7</strong> 个主题簇。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主题簇</th>
+<th style="text-align: left;">篇数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">LEO卫星与非地面网络(NTN)</td>
+<td style="text-align: left;">13</td>
+</tr>
+<tr>
+<td style="text-align: left;">ISAC通感一体化</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Agentic AI与LLM驱动的网络自治</td>
+<td style="text-align: left;">11</td>
+</tr>
+<tr>
+<td style="text-align: left;">语义通信与任务导向无线</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">RAN/O-RAN、边缘计算与资源优化</td>
+<td style="text-align: left;">46</td>
+</tr>
+<tr>
+<td style="text-align: left;">物理层创新(RIS/智能天线/波形)</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">安全、隐私与协议规范</td>
+<td style="text-align: left;">10</td>
+</tr>
+</tbody>
+</table>
+<h3>去重论文列表</h3>
+<h4>数据中心/智算网络</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">序号</th>
+<th style="text-align: left;">推荐</th>
+<th style="text-align: left;">中文标题</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">paper_id</th>
+<th style="text-align: left;">日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">⭐️</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01546v1">6G需要Agent：面向自治智能的AI原生网络</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>ce91e7a46c2ffe2997eabbc861fd4e7f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23554v1">AI-RAN网络上自适应Swin Transformer分区</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>84965d25a01acd8068b404e6c6d7ceba</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03751v1">AI数据中心微电网产消者碳感知计算功率调度</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>02a026125a088d007b807381b039cf0f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01475v1">B5G边缘网络时间敏感路径选择的智能eUPF</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>f1a91b6a28e344e568f9bf325b88b3d0</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">17</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00528v1">GPU集群上AI Agent推理的工作流原子调度(SAGA)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>f226b1f2f781737d91980da4dbf89a76</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04213v1">GPU静默数据损坏剖析：错误模式研究与建模</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>3325789f21e7f422a9254758889ae2ea</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01938v1">Grace Hopper超级芯片多模态训练跨层能耗分析</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>5c30e98c01103d47709b13cf264da961</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04595v1">KV Cache内存约束下LLM推理稳定性的排队论分析</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>abde23aa62b312e47be78f88e87694ca</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">21</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04565v1">LEO卫星网络上延迟感知大小模型协同</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>8b2ec197c01da48f5b1de8e34b304b0f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">22</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06113v1">LLM服务中数据并行负载均衡瓶颈的大规模在线路由</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>66b09d33c484c8cdae66a76b2d5d23f7</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">23</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25740v1">MEC网络能效在线任务卸载的量子注意力强化学习(QAROO)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>2cadb9d5d784fa54616cebd53dac784e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">24</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.28175v1">ML推理服务中的优先级与干扰感知(Strait)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>bc54964048c33c672184200f05846541</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02960v1">MoE Prefill 服务中的零冗余开销</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>552f7f22cb8d7f07b3eee257ff46b974</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">26</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23932v1">OTN上远距离LLM训练的分段速率匹配RDMA方案(MatchRDMA)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>f0022045eced6aa57f599b3811c26504</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">27</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01837v1">分层多租户系统动态功率分配约束优化(nvPAX)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>6d2b919d34df6ad28efba781d1d3eab7</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23139v1">分布式GNN训练运行时自适应节能通信(GreenDyGNN)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>f8fa245c9c360057b9125cd7d217af35</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">29</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02965v1">分布式数据中心能源管理与AIGC调度协同</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>eb480f3246535ba30c7d1e42aef2d8b8</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23310v1">动态环境通用无线数字孪生(RadTwin)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>1e030767bd8cbc1dfc265f6301f53490</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">31</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03232v1">可再生能源驱动轨道：QoS感知卫星卸载实现可持续空间边缘计算</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>cbcecc669e2cbde556668b35edccc2cd</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">32</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24088v1">可缩放张量并行LLM训练的中间张量高效通信压缩(TACO)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>559180a43e81b95535eaa38eda53d58b</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">33</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03561v1">可缩放性能洞察：百亿次级诊断异构框架</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>8464a0d15905dd25ad334138bb6b4aee</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">34</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27854v1">含SRv6案例的分布式LEO星座模拟器(NetSatBench)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>10ef4e2356e00db6e79e1ebf6cc9d1ac</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">35</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01094v1">含无线干扰建模的网络化边缘计算轻量模拟器(ncsim)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>06fb8be2a2ea0cc2966649abb6dcab00</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">36</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02189v1">商用GPU服务器上高效离线LLM推理(PipeMax)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>eddc2c49aa53f8bf600d44b45f963e4c</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">37</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04333v1">基于MRC和SRv6的弹性AI超级计算机网络</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>3bcfec60f9b78223cfca4b209d8018df</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">38</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23150v1">基于专家激活模式扩展多节点MoE推理</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>300cb6bcca5ec325806d438af8148962</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">39</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06055v1">基于池化HBM的MoE推理中免中继缓冲通信</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>a6d38940235f18544b2b412110a6184d</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26080v1">基于现场测量的ML高保真5G网络仿真(NeuralEmu)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>3fa700d896ae63f200ed5f202e02462f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">41</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06544v1">基于追踪的LLM基础设施基准(CCL-Bench 1.0)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>038fa230feb94729d02f6f15cf126066</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">42</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05607v1">多GPU上加速MoE的动态交换内计算</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>08457563f792b5e638656e6e36be424b</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">43</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05888v1">多GPU系统上MoE与硬件加速通信重叠的软件复杂度管理</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>36c8d61bb5076954801509d2c8a094d7</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">44</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04436v1">多无人机辅助车联网联合轨迹资源卸载优化</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>aca457eeaaa9830a22f02a88b39b0d29</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">45</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27085v1">多消费级GPU上的高效训练(RoundPipe)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>132f6d0218a63c26f85651288675b2f5</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">46</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25197v1">多跳分裂学习推理的模型拆分放置与链路优化</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>daec2435ca9d80e55da07e1b4ee6bd3b</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">47</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25571v1">多跳边缘网络DNN推理分区放置与路由设计</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>ec39a7347832036eb3749d0c1d195244</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">48</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23519v1">大规模AI和HPC系统低延迟低成本多平面HyperX网络</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>5da594ae9d809331667447a514ea5db5</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">49</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04478v1">大规模模型训练慢速与挂起异常高精度诊断(CCL-D)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>7fbe8da63e36f6e515f3725461800e52</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00515v1">太空专家网络：架构与专家放置(Space-XNet)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>665ed51d3db0082726f121ee66e62f4c</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">51</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02953v1">并行张量程序的分布式多级分块编译器(DITRON)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>24a76fdf8161c35cf531d408de33f2ea</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">52</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00681v1">序列到点知识蒸馏的AI数据中心短时负荷预测</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>6966f9729146939a74bd8936e74297a9</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">53</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05426v1">开放无线电接入网络dApp性能特征分析</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>6303bae08eff386a0abb5caac802f78d</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">54</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04357v1">异构云GPU上成本高效的多LLM服务(Coral)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>eb07bccfacaeb8ec690c0f775e1fea87</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">55</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04751v1">弹性网络序贯蒙特卡洛：评估、缓解与生成建模</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>68957db01264809bc62b436af53b0752</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">56</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25967v1">数字孪生辅助信念状态强化学习用于6G ISAC</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>9fa1b718ba4ff2665911b60fe2d2a522</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05581v1">数据中心能耗优化的可扩展数字孪生框架</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>5556c2930e592996b18634d416975c60</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">58</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26105v1">无线边缘网络上联邦分裂学习的应用感知数字孪生规划</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>c5204efd9a6c4c9aa2167976cfdf321a</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">59</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04842v1">智能网卡DPU上的通信卸载量化评估</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>adf06eff7e70f0c9d4e9550f8094cfdd</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">60</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04699v1">最优需求无关与需求感知网络吞吐量的理论分离</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>d9563a147ebd62535dd710ccd6dc12ae</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">61</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24073v1">最小缩放开销的序列推荐模型分布式训练(FreeScale)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>d1c944b9720a9b3622cdb16381f008cf</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">62</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06534v1">服务GPU上协作弹性的Agent RL Rollout(ROSE)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>843f329c111302c48e8cc3b41511a16e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">63</td>
+<td style="text-align: left;">⭐️</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00686v1">消除多节点超大内核通信中的隐藏序列化</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>4f696e7b0c223e947a9a79202bf60e03</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">64</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26074v1">直接访问使能的GPU内存卸载优化LLM推理(DAK)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>87e62cca242aa5a543079868d1d2d84f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">65</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03035v1">相关故障下虚拟化6G网络退化感知弹性</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>57d5cd8ad6ac7b0505d50cb802bb8376</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01989v1">突发容错分布式ML训练的阶段感知有界损失传输(DBLP)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>a27eb0b263c580522e249586da5e9518</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">67</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03870v1">网络与资源约束下的联邦学习存活性</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>577ccbc19cc93c79b50dc420712c4537</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">68</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00169v1">网络数字去孪生：数字孪生逆向优化框架</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>97e7583821c2d1f764cae0bdc3c3cba2</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">69</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.28041v1">能效量子增强计算连续体</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>0a3457f513df551000ece581a4f7eb8b</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">70</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05467v1">自适应张量并行服务分层LLM请求(Nitsum)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>da3d0566c054fb5fa5bba0d9c1064f60</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">71</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03702v1">自适应路由网络灰度故障发现(SprayCheck)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>be2a8eee312f84da9220adf42d19a2d9</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">72</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05049v1">资源建模与流水线混合并行实现高效大规模MoE训练(Piper)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>cc6f4b0fdcb81913ae82344e694f926f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">73</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02584v1">超越状态机：Agent工具调用序列执行网络流程</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>9f605d1354979cc71481de5afb4eb465</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">74</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27844v1">通信集合高效无损压缩以加速LLM训练(ZipCCL)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>ccebe61e88cddf35bec000512ec06d1e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">75</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06206v1">通信高效的大语言模型分布式推理：专家联邦</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>4d796edc774c5deb92cf83c6358c3b60</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">76</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00254v1">重新思考成本高效MoE LLM服务的网络拓扑</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>df790222170955e44d7532d7d552b8d6</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">77</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02225v1">重新思考流量矩阵补全：估计过程而非条目</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>aed7f30cdaa144127135f3a43a14f8e5</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">78</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27478v1">面向LEO巨型星座的可扩展SDN：图学习方法</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>2d3993e54ef711b375619f08f59430e6</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05628v1">面向多GPU系统LLM张量并行的计算感知交换内计算</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>aa3ad8fa240684a5a1de7a73965ed8cc</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01243v1">面向环境变化瞬时检测的LEO卫星网络系统</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>da5f578f6e1672acd237b1a02bbc4a6e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">81</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01414v1">面向绿色空天地海一体化网络的动态任务资源调度</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>53be3b4da3e9222569378f6eceb1a4ea</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">82</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05639v1">面向高效LLM推理的异构HBM-PIM架构与运行时</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>b8613697365883475309a3f106727452</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">83</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26508v1">高效边云视觉语言模型的渐进式语义通信</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>2a04db81c00b1abe9ac7625f84158b37</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h4>非数据中心/智算网络</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">序号</th>
+<th style="text-align: left;">推荐</th>
+<th style="text-align: left;">中文标题</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">paper_id</th>
+<th style="text-align: left;">日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">84</td>
+<td style="text-align: left;">⭐️</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25317v1">FusionCIM：基于算子融合驱动的存内计算架构加速LLM推理</a></td>
+<td style="text-align: left;">Hardware Board Design</td>
+<td style="text-align: left;"><code>2831e603f8da89645743317a013d91a8</code></td>
+<td style="text-align: left;">2026-04-28</td>
+</tr>
+<tr>
+<td style="text-align: left;">85</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01931v1">SwiftChannel：面向深度学习5G信道估计的算法-硬件协同设计</a></td>
+<td style="text-align: left;">Hardware Board Design</td>
+<td style="text-align: left;"><code>54d2575d2d4fa8452219bedf34557bd8</code></td>
+<td style="text-align: left;">2026-05-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">86</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23205v1">Tessera：面向UMA边缘加速器的近线路速率安全权重流式传输</a></td>
+<td style="text-align: left;">Hardware Board Design</td>
+<td style="text-align: left;"><code>7210ef9ae1d398458484fded27e6260a</code></td>
+<td style="text-align: left;">2026-04-25</td>
+</tr>
+<tr>
+<td style="text-align: left;">87</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04635v1">UniPCB：面向PCB缺陷检测的生成辅助检测框架</a></td>
+<td style="text-align: left;">Hardware Board Design</td>
+<td style="text-align: left;"><code>17dbc310fdff37810d6564dcc43fce50</code></td>
+<td style="text-align: left;">2026-05-11</td>
+</tr>
+<tr>
+<td style="text-align: left;">88</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27396v1">VitaLLM：基于依赖感知调度的超紧凑三元LLM加速器</a></td>
+<td style="text-align: left;">Hardware Board Design</td>
+<td style="text-align: left;"><code>4e9a8d4096c1bfe2bbefc88efe9b4c07</code></td>
+<td style="text-align: left;">2026-04-30</td>
+</tr>
+<tr>
+<td style="text-align: left;">89</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02001v1">混合RF/光LEO卫星的吞吐量分析与星载缓冲 sizing</a></td>
+<td style="text-align: left;">Hardware Board Design</td>
+<td style="text-align: left;"><code>97b2937a054f6619fb16e7e4e7f15e91</code></td>
+<td style="text-align: left;">2026-05-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">90</td>
+<td style="text-align: left;">⭐️</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00038v2">Lottery BP：大规模解锁量子错误解码</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>8e3716dba41804eca35422b2b0ac74a6</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">91</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26413v1">Quantum Gatekeeper：基于 VQC 密钥派生的多因子上下文绑定图像隐形写</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>6cd4f604e6c0ed887d2858f5a18d88fd</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">92</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04271v1">分布式纠缠的量子压缩</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>56bb35c88615d7ddbe4065ceb15570d8</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">93</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02727v1">分布式量子电路优化：全局与本地编码评估</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>f7b855b55364c56c8b5c17043c387450</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">94</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02571v1">基于 Hermitian 正交性的量子秩度量码构造</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>50e77682efa9c1427302679bd36c45b8</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">95</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26609v1">基于电路量子程序的概率条件、判定和路径覆盖率</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>480e9bacee33183ee0ca846e5c8ac311</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">96</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27284v1">基于置换不变码的量子匿名秘密共享</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>6f24a3ed1aef1dafb2782e0046c0c615</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">97</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24504v1">基于路径和与加权模型计数的量子电路等价检查</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>bd4f2bbf06ff15f62e4c49362da697e6</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">98</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00246v1">带分布式纯化规划的高保真纠缠路由</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>65c05872ac3786aff2315f0676cc0806</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">99</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04047v1">最优链路层控制下顺序与同时纠缠交换对比</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>e4d23909f76d8a54660ba17175b37010</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25790v1">混合维度量子 MacWilliams 恒等式：异构系统中编码与最大纠缠态的界</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>42d51b751a462c48e0131de2d95453d5</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00970v1">移动具身 AI 网络上基础模型的拆分与聚合学习综述</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>22c1686989c5c25d5253b51f25753560</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">102</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25980v1">边缘系统轻量级量子代理：PQC 与 NOMA 联合资源分配</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>83206e8d3ea48ee123733cb5a61c9a3c</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">103</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02564v1">通过空间叠加纠缠生成实现分发过程中的纠缠产生</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>fb2faa50a43a3daba17cf592f1cb2142</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">104</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24243v1">通过线性系统工程实现反作用规避测量与量子非 demolition 变量</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>01db82f5eb526f5f8f6e63335ba89e5c</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">105</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23756v1">采用物理可接受调度器的量子协议验证</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>0c4ec673f98a91ba6b71b56edd46364f</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">106</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25026v1">量子 LDPC 码的网络化实现</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>80bcdcf17fa50596eb0cd69c8c49c6e4</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">107</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26900v1">量子信道酉认证的严格层级</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>75e398da0a50c4101e45d22f6acc7e3c</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">108</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25194v1">量子增强网络层析成像</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>9b5e80ef0bed03d433fa14758b466b66</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">109</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03957v1">量子程序测试的随机多样化输入态生成</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>731bf9278b856891b4c55de6e68cf195</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">110</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24554v1">非对称重复器中量子存储平衡以实现高保真纠缠分发</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>383ebd79deb9a03bdeebb7dc1daa4f4f</code></td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">111</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05887v1">ActiveFlowMark：主动带宽水印下Tor匿名性评估</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>a8c1c3fa9e740d890f6ddb24ca93d844</code></td>
+<td style="text-align: left;">2026-05-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">112</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00755v2">AdvNet：通过生成对抗环境揭示网络协议性能问题</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>df17c4ecc98dcb09b8ded86e3e018d5e</code></td>
+<td style="text-align: left;">2026-05-02</td>
+</tr>
+<tr>
+<td style="text-align: left;">113</td>
+<td style="text-align: left;">⭐️</td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01748v1">GATE：面向广域网的GPU加速流量工程</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>e6230f6bdf0ef5f501ed5b5fb3227de1</code></td>
+<td style="text-align: left;">2026-05-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">114</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23778v1">NODE：数据平面全网Top-K流检测</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>5f05a271389cde248f3f881794b70e72</code></td>
+<td style="text-align: left;">2026-04-28</td>
+</tr>
+<tr>
+<td style="text-align: left;">115</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01454v1">PQC Validator：验证云原生5G核心网的后量子就绪度</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>56f1f31e64a21f0275fe4af2807b706a</code></td>
+<td style="text-align: left;">2026-05-03</td>
+</tr>
+<tr>
+<td style="text-align: left;">116</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27589v1">基于CAMARA网关和SDN联合的统一5G-IoT框架</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>cdc7bdb3f9eead235a1b5fdb8576d5c1</code></td>
+<td style="text-align: left;">2026-04-27</td>
+</tr>
+<tr>
+<td style="text-align: left;">117</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04448v1">基于多智能体强化学习的LEO卫星网络队列感知韧性路由</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>4836b079dbdc2c8046e17c5728423fea</code></td>
+<td style="text-align: left;">2026-05-11</td>
+</tr>
+<tr>
+<td style="text-align: left;">118</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02449v1">基于被动网络流量分析的早期阶段IoT设备识别</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>90a1dd3c9fb4d784e70c721c1eb2ecdd</code></td>
+<td style="text-align: left;">2026-05-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">119</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02811v1">工具即行动：面向移动核心网的智能体控制</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>6618af5c3f07d56d72d0d36146d6ce37</code></td>
+<td style="text-align: left;">2026-05-06</td>
+</tr>
+<tr>
+<td style="text-align: left;">120</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05793v1">弥合6G鸿沟：通过DSCM使能的点到多点设计扩展可持续ROADM-based IP-over-WDM</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>3c2af742e736a3b39b4992b582f155f5</code></td>
+<td style="text-align: left;">2026-05-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">121</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02075v1">弹性光网络大规模动态路由调制与频谱分配的图Transformer与稳定强化学习</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>74ee3ca81f10839b2427d6a464c0a523</code></td>
+<td style="text-align: left;">2026-05-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">122</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06319v1">最短路径路由的容量子网设计</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>e59742fe667d699a9a79a690e17958b3</code></td>
+<td style="text-align: left;">2026-05-13</td>
+</tr>
+<tr>
+<td style="text-align: left;">123</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24930v1">流量重配置 的收益——多跳场景——第二部分</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>93f0f119f87da8b99c00af97797e7a2b</code></td>
+<td style="text-align: left;">2026-04-30</td>
+</tr>
+<tr>
+<td style="text-align: left;">124</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04407v1">评估机器学习模型在入侵检测中的泛化能力</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>f69036bbb0c0e4dfc9373fa6fa75d41f</code></td>
+<td style="text-align: left;">2026-05-11</td>
+</tr>
+<tr>
+<td style="text-align: left;">125</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24181v1">通过传输切片选择性关闭IP卡优化功耗</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>9464c5329695945d83e6485c05bbae30</code></td>
+<td style="text-align: left;">2026-04-29</td>
+</tr>
+<tr>
+<td style="text-align: left;">126</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04129v1">量子抗攻击网络：原语、协议与最佳实践综述</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>15858a2321399773e364f5434a9c3cbe</code></td>
+<td style="text-align: left;">2026-05-11</td>
+</tr>
+<tr>
+<td style="text-align: left;">127</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04250v2">面向OT网络的二进制图像入侵检测：从IoT到Modbus TCP的SPHBI方法扩展</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>3745ffa4993526f18b3f4ca1181399f6</code></td>
+<td style="text-align: left;">2026-05-11</td>
+</tr>
+<tr>
+<td style="text-align: left;">128</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25201v1">面向信任驱动传输的行为感知混合架构</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>a3ee6212868f515735886cb63621a1a7</code></td>
+<td style="text-align: left;">2026-04-30</td>
+</tr>
+<tr>
+<td style="text-align: left;">129</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02015v1">面向入侵检测的鲁棒可解释分治学习</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>60467b7e72e0558cff8468e2ae957985</code></td>
+<td style="text-align: left;">2026-05-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">130</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02519v1">面向网络入侵检测的表格表征学习评估</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>d8dc3f04c8b4f2e85cd79c35cbe28b0d</code></td>
+<td style="text-align: left;">2026-05-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">131</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05275v1">面向网络入侵检测系统的新型字节级流到图像编码方法</a></td>
+<td style="text-align: left;">Traditional Wired Network Communication</td>
+<td style="text-align: left;"><code>dc003b5ac051fd4d169806f738836588</code></td>
+<td style="text-align: left;">2026-05-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">132</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26853v1">A 3GPP Perspective on Spectrum Sharing for the 5G-to-6G Migration: From DSS to MRSS</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>a16093fee2a78c6787d15cc282b25cd6</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">133</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05059v1">A Comparison Between Co-Located and Distributed MIMO Deployments in OFDM-ISAC Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>46892d2c9d66701e98ddc44122a1ad95</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">134</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05852v1">A Disaster-Aware Integrated TN-NTN System-Level Simulator for Resilient 6G Wireless Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>18e7333073d39fdc1b5420f66abefbcc</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">135</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25430v1">A Miniaturized Broadband 1-Bit Coding Reconfigurable Intelligent Surface for NLOS UE Localization and Uplink Communication</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>1ef8ea771202984a938fc92a98bd88f9</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">136</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00457v2">A Policy-Driven DRL Framework for System-Level Tradeoff Control in NR-U/Wi-Fi Coexistence</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>2b40d9464581361fd952aa0b5c2bb42d</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">137</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01112v1">AIIM: Adaptive Inter-cell Interference Mitigation for Heterogeneous Multi-vendor 5G O-RAN Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>23ab7642cacb30e2f744e4a6eedcbe4e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">138</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23397v1">ARCHES: Adaptive Real-Time Switching of AI Models for the RAN</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>02704c78ffc55dd54bb6dbcbf19bf88c</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">139</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05055v1">Adaptive Learning Strategies for AoA-Based Outdoor Localization: A Comprehensive Framework</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>bad4fbdae2c3f2cee1ced6835206a117</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">140</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26741v1">Analytically Characterized Optimal Power Control for Signal-Level-Integrated Sensing, Computing and Communication in Federated Learning</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>efc0e6636ae2d749d1ab1ac758285251</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">141</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24369v1">Beam Scheduling for Cross-Layer ISAC: A Deep Reinforcement Learning Approach</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>52e88431d8dd5e8a074b8656ca67fa0e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">142</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02009v1">Benchmarking Wireless Representations: High-Dimensional vs. Compressed Embeddings for Efficiency and Robustness</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>5b70d6310a2e5747b388fe32a8ffd1dc</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">143</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00570v1">Beyond Per-Request QoS: Coordinating Industrial Workflows with B5G/6G Network Capabilities</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>94f926a50a91f34fcf8bdb460cedc29b</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">144</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03382v1">CRT: Collision-Tolerant Residence Time for Deterministic Transmission in LEO Satellite Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>357eae4525071970bf9dae5a831e287a</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">145</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25641v1">Chorusing Synchronization Signals for Ambient 5G Backscatter</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>4df207fd86dc90f73cd42541de527445</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">146</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05843v1">Comparative Analysis of Direct-to-Cell (D2C) and 3GPP Non-Terrestrial Networks (NTN) for Global Connectivity</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>0f3f329ea1c7cfa7a39f72dbdc3e55f7</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">147</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02123v1">Context-Aware Wireless Token Communication via Joint Token Masking and Detection</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>b156a3fbbbbae44339e206db9689d7b7</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">148</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01777v1">Data driven approach for Outdoor Channel Prediction in 5G and Beyond</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>0661538d2cbe266e88ed32f7dd554eff</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">149</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24352v1">Data-Driven Adaptive Resource Allocation for Reliable Low-Latency Uplink Communications in Rural Cellular 5G Multi-Connectivity</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>9a2d1bdecadaeb91f2059d49feeac37e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">150</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25868v1">Decoding Delay Guarantees of Space Regulated Multiple Access Random Wireless Networks using Successive Interference Cancellation</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>9ccfccdc6baa32bf48b3914a77ab5e07</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">151</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23901v1">Distributed Electromagnetic Neural Networks for Task-Oriented Semantic Communications</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>ea5a2f54aa6fdfdff6bc3f7ee03543d8</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">152</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06437v1">Distributed Online Learning for Time-Critical Communication in 6G Industrial Subnetworks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>545667e7b81e92cd122cb743172293f3</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">153</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25217v1">Dual-Polarized Massive MIMO Based on Precoding for Vehicle-To-Ground Communication in Urban Rail Transit</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>db588d22cd2e3c6b349b2ae879a6e8a8</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">154</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02416v1">Dueling DDQN-Based Adaptive Multi-Objective Handover Optimization for LEO Satellite Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>cd700c1af9d1460313f7e2be3a2d12af</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">155</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06275v1">Fluid Antenna Systems Enabling 6G HRLLC With Port Switching Delay</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>023a4a0bdf85bb018616af048f6da4be</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">156</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24404v1">From Spoofing to Trust: Emergency Alerts Spoofing Testbed and Cross-Cell Verification</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>1baff272cb261fe9e504650a4533dfc8</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">157</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27571v1">Harnessing the Freedom of Non-Uniformity in Monostatic ISAC with Antenna Flexibility</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>3530742629c46f9bac469eeeb18c8c01</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">158</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00593v1">Inductive Latent Context Persistence: Closing the Post-Handover Cold Start in 6G Radio Access Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>af17515d03b698ccb04994b3d8b1407a</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">159</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25018v1">Internet of Everything in the 6G Era: Paradigms, Enablers, Potentials and Future Directions</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>4ef1359955faa1f1c393555679064d27</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">160</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02542v1">IteRate: Autonomous AI Synthesis of In-Kernel eBPF Wi-Fi Rate Control Algorithms</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>f867dbc14d14ca3fefcddc9a0f6d3da0</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">161</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24465v1">Large-scale wireless network management via Open-RAN Tandem Apps: Cell on/off switching use case</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>13fb0af1e6f7d508b3f4fe25646cc8b1</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">162</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01570v1">Neural Equalisers for Highly Compressed Faster-than-Nyquist Signalling: Design, Performance, Complexity and Robustness</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>5f39d4bea13d04ab2bd2b16251ca5e24</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">163</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02553v1">Noisy Networks, Nosy Neighbors: Simple Privacy Attacks Against Residential Wireless Traffic</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>1e896f2496b5f59a00a287884fd14a67</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">164</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.28153v1">Optimal Transmitter Placement in Realistic Urban Environments</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>d0bf0a0f8b027ce7a74bde9d83ed7f6c</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">165</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23796v1">Optimizing Information Freshness for Wireless Local Area Networks with Multiple APs</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>209e106aa6c951abbcaf61b55cbdc9fe</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">166</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23153v1">RANalyzer: Automated Continuous RAN Software Evaluation and Regression Analysis</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>cc870fb868b42b8464b3014a26eadc75</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">167</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03279v1">RFPrompt: Prompt-Based Expert Adaptation of the Large Wireless Model for Modulation Classification</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>ac9c0f408ad318bdccb9bf8493b1985a</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">168</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01389v1">RIS Optimization and Scaling Laws in Multi-Operator Systems: Is Quadratic Scaling Achievable?</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>b7a142e287b406a1d550c445a6f95a7a</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">169</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05541v1">Real-world Latency Analysis of Vehicular Visible Light Communication with Multiple LED Transmitters and an Event-Based Camera</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>46794bb34b7ddbd8849fad4eaedc0489</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">170</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03558v1">Resource Allocation and AoI-Aware Detection for ISAC with Stacked Intelligent Metasurfaces</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>81d47c7e0153675b035864d92a0c2567</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">171</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00897v1">SPAT: A Semantic Port-Aware Adaptive-Rate Transmission Protocol for Semantic Communication</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>fc17e8591c1856d42ed423d196103b5f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">172</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26278v1">SWE-Bench 5G: Benchmarking AI Coding Agents on Telecom Network Engineering Tasks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>40a1db2802d41fa2bf3e3b6583dc3001</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">173</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.06447v1">Scene-Adaptive Continual Learning for CSI-based Human Activity Recognition with Mixture of Experts</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>b12e4627d1e2dfa9dd5ca7bbdedca305</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">174</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.27626v1">Sensing-Assisted Channel Estimation for Flexible-Antenna Systems: A Unified Framework</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>b15ef035160537731061b13dd2c3c48f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">175</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.03072v1">Sensitivity Analysis of Tactical Wireless Network Design Under Realistic Operational Constraints</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>d2807372144668e3ee1eecdeae5b91f5</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">176</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.25857v1">Slice Agent: Identifying and Isolating Slices in Shared Open Radio Unit</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>ea4226307818852588de362392e3fd20</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">177</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02413v1">Spatial-Temporal Learning-Based Distributed Routing for Dynamic LEO Satellite Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>8e26b68dc8952edb43419bbb2a0cea33</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">178</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01307v1">Spectral- and Energy-efficient Multi-BS Multi-RIS Pinching-antenna Systems: A GNN-based Approach</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>6d6f8d98df74a65036bb91fc58691311</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">179</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04290v1">StormWave: An Open-Source Portable SDR Platform for Over-the-Air Resilience Evaluation of Terrestrial and Aerial Communications</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>3b5d22f299cbd9bddbc66d3cbae38811</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">180</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.26223v1">StreamGuard: Exploring a 5G Architecture for Efficient, Quality of Experience-Aware Video Conferencing</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>71da16a945e0841425d0e695e63c3aed</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">181</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.24501v1">TARMM: Scaling Delay-Critical Edge AI Offloading in 5G O-RAN via Temporal Graph Mobility Management</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>8f4aac7b391d82049aaecd07c6f9fc11</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">182</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.00249v1">The Resurrection of Spectrum Spreading for 6G and Beyond: From Sinusoids to Chirps</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>ac59b137ca1be33af439abebaa6e2014</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">183</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.01705v1">Toward Resilient 5G Networks: Comparative Analysis of Federated and Centralized Learning for RF Jamming Detection</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>14a4dd6c55e9c6146ee27293e4f21143</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">184</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.02061v1">Toward the Internet of Space Things: Performance Analysis of LEO Satellite Relay Networks using mmWave and sub-THz links</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>11fc86604eaf8999f972c92e7170235f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">185</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.04829v1">Traffic Chunk Sizing vs. Optical Switching Speed in Future All-Optical Satellite Networks</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>5e4d1020c717653d6ebe927df6bb3e7e</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">186</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2604.23132v1">UAV Trajectory and Bandwidth Allocation for Efficient Data Collection in Low-Altitude Intelligent IoT: A Hierarchical DRL Approach</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>7db28ed38f1e18f168a31dacff96af9c</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">187</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://arxiv.org/pdf/2605.05514v1">When Semantic Communication Meets Queueing: Cross-Layer Latency and Task Fidelity Optimization</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>df0e63d464e700add7ebaf22cf8b4862</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h4>协议与标准</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">序号</th>
+<th style="text-align: left;">推荐</th>
+<th style="text-align: left;">中文标题</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">paper_id</th>
+<th style="text-align: left;">日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-akhavain-moussa-ai-network/02/">AI原生网络架构(IETF草案)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>dd6f55c0b08a5be83071e5d7415106f4</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-zhangb-cats-service-metrics-op/01/">CATS服务度量操作规范(IETF草案)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>7a678cba3f406c32d45bd8f0d07da9df</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-jaehwoon-cats-mobility/04/">CATS移动性支持(IETF草案)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>86aa7265ed0c9662923b1f186f871d2f</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-hss-srv6ops-srv6-routing-planes/01/">SRv6路由平面操作(IETF草案)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>a826b15d8a6f1b13275d5128e058b9eb</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-ietf-nvo3-rfc7348bis/03/">VXLAN协议修订(RFC 7348bis)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>76242bf844bb91b0dc013ebcdbed7950</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-ietf-rtgwg-net-notif-ps/01/">网络事件通知协议(IETF草案)</a></td>
+<td style="text-align: left;">Data Center / AI Cluster Network</td>
+<td style="text-align: left;"><code>08a37f12136c1b71640effbf3e78ab77</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-kim-cpf-quantum-key-distribution/00/">量子密钥分发 CPF 增强算法草案</a></td>
+<td style="text-align: left;">Quantum Communications</td>
+<td style="text-align: left;"><code>ebb3a531e1c34d38170ff2e600a69136</code></td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-ietf-dmm-tn-aware-mobility/26/">draft-ietf-dmm-tn-aware-mobility</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>1cd2afe3c9a8f27a2bd6177a8a8b7a50</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-ietf-idr-5g-edge-service-metadata/32/">draft-ietf-idr-5g-edge-service-metadata</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>8ca8594ee5e2652bd583b9c683780552</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-ietf-opsawg-ipfix-gtpu/09/">draft-ietf-opsawg-ipfix-gtpu</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>4920e8cd1975a0b74ea8e18c856fc42b</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-meow-protocol-information-over-air/00/">draft-meow-protocol-information-over-air</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>d5ad28b90e74662f5b5b80a2e0392db8</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="https://datatracker.ietf.org/doc/draft-pham-cfrg-hiae/06/">draft-pham-cfrg-hiae</a></td>
+<td style="text-align: left;">Wireless Network Communication</td>
+<td style="text-align: left;"><code>a4f32ad3bab991f046ae6bb12c40aaf2</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+<h2>去重论文列表（可筛选）</h2>
+<p class="catalog-note">与附录「去重论文列表」一致。</p>
+<input id="filter" placeholder="筛选标题、Domain、paper_id…" oninput="filterTable()"/>
+<table id="paperTable"><thead><tr>
+<th>序号</th>
+<th>推荐</th>
+<th>中文标题</th>
+<th>大类</th>
+<th>Domain</th>
+<th>论文id</th>
+<th>日期</th>
+</tr></thead><tbody>
+<tr><td>1</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-akhavain-moussa-ai-network/02/">AI原生网络架构(IETF草案)</a></td><td>协议与标准</td><td>Data Center / AI Cluster Network</td><td>dd6f55c0b08a5be83071e5d7415106f4</td><td>—</td></tr>
+<tr><td>2</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-zhangb-cats-service-metrics-op/01/">CATS服务度量操作规范(IETF草案)</a></td><td>协议与标准</td><td>Data Center / AI Cluster Network</td><td>7a678cba3f406c32d45bd8f0d07da9df</td><td>—</td></tr>
+<tr><td>3</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-jaehwoon-cats-mobility/04/">CATS移动性支持(IETF草案)</a></td><td>协议与标准</td><td>Data Center / AI Cluster Network</td><td>86aa7265ed0c9662923b1f186f871d2f</td><td>—</td></tr>
+<tr><td>4</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-hss-srv6ops-srv6-routing-planes/01/">SRv6路由平面操作(IETF草案)</a></td><td>协议与标准</td><td>Data Center / AI Cluster Network</td><td>a826b15d8a6f1b13275d5128e058b9eb</td><td>—</td></tr>
+<tr><td>5</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-ietf-nvo3-rfc7348bis/03/">VXLAN协议修订(RFC 7348bis)</a></td><td>协议与标准</td><td>Data Center / AI Cluster Network</td><td>76242bf844bb91b0dc013ebcdbed7950</td><td>—</td></tr>
+<tr><td>6</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-ietf-rtgwg-net-notif-ps/01/">网络事件通知协议(IETF草案)</a></td><td>协议与标准</td><td>Data Center / AI Cluster Network</td><td>08a37f12136c1b71640effbf3e78ab77</td><td>—</td></tr>
+<tr><td>7</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-kim-cpf-quantum-key-distribution/00/">量子密钥分发 CPF 增强算法草案</a></td><td>协议与标准</td><td>Quantum Communications</td><td>ebb3a531e1c34d38170ff2e600a69136</td><td>2026-05</td></tr>
+<tr><td>8</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-ietf-dmm-tn-aware-mobility/26/">draft-ietf-dmm-tn-aware-mobility</a></td><td>协议与标准</td><td>Wireless Network Communication</td><td>1cd2afe3c9a8f27a2bd6177a8a8b7a50</td><td>—</td></tr>
+<tr><td>9</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-ietf-idr-5g-edge-service-metadata/32/">draft-ietf-idr-5g-edge-service-metadata</a></td><td>协议与标准</td><td>Wireless Network Communication</td><td>8ca8594ee5e2652bd583b9c683780552</td><td>—</td></tr>
+<tr><td>10</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-ietf-opsawg-ipfix-gtpu/09/">draft-ietf-opsawg-ipfix-gtpu</a></td><td>协议与标准</td><td>Wireless Network Communication</td><td>4920e8cd1975a0b74ea8e18c856fc42b</td><td>—</td></tr>
+<tr><td>11</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-meow-protocol-information-over-air/00/">draft-meow-protocol-information-over-air</a></td><td>协议与标准</td><td>Wireless Network Communication</td><td>d5ad28b90e74662f5b5b80a2e0392db8</td><td>—</td></tr>
+<tr><td>12</td><td></td><td><a href="https://datatracker.ietf.org/doc/draft-pham-cfrg-hiae/06/">draft-pham-cfrg-hiae</a></td><td>协议与标准</td><td>Wireless Network Communication</td><td>a4f32ad3bab991f046ae6bb12c40aaf2</td><td>—</td></tr>
+<tr><td>13</td><td>⭐️</td><td><a href="https://arxiv.org/pdf/2605.01546v1">6G需要Agent：面向自治智能的AI原生网络</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>ce91e7a46c2ffe2997eabbc861fd4e7f</td><td>—</td></tr>
+<tr><td>14</td><td></td><td><a href="https://arxiv.org/pdf/2604.23554v1">AI-RAN网络上自适应Swin Transformer分区</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>84965d25a01acd8068b404e6c6d7ceba</td><td>—</td></tr>
+<tr><td>15</td><td></td><td><a href="https://arxiv.org/pdf/2605.03751v1">AI数据中心微电网产消者碳感知计算功率调度</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>02a026125a088d007b807381b039cf0f</td><td>—</td></tr>
+<tr><td>16</td><td></td><td><a href="https://arxiv.org/pdf/2605.01475v1">B5G边缘网络时间敏感路径选择的智能eUPF</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>f1a91b6a28e344e568f9bf325b88b3d0</td><td>—</td></tr>
+<tr><td>17</td><td></td><td><a href="https://arxiv.org/pdf/2605.00528v1">GPU集群上AI Agent推理的工作流原子调度(SAGA)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>f226b1f2f781737d91980da4dbf89a76</td><td>—</td></tr>
+<tr><td>18</td><td></td><td><a href="https://arxiv.org/pdf/2605.04213v1">GPU静默数据损坏剖析：错误模式研究与建模</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>3325789f21e7f422a9254758889ae2ea</td><td>—</td></tr>
+<tr><td>19</td><td></td><td><a href="https://arxiv.org/pdf/2605.01938v1">Grace Hopper超级芯片多模态训练跨层能耗分析</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>5c30e98c01103d47709b13cf264da961</td><td>—</td></tr>
+<tr><td>20</td><td></td><td><a href="https://arxiv.org/pdf/2605.04595v1">KV Cache内存约束下LLM推理稳定性的排队论分析</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>abde23aa62b312e47be78f88e87694ca</td><td>—</td></tr>
+<tr><td>21</td><td></td><td><a href="https://arxiv.org/pdf/2605.04565v1">LEO卫星网络上延迟感知大小模型协同</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>8b2ec197c01da48f5b1de8e34b304b0f</td><td>—</td></tr>
+<tr><td>22</td><td></td><td><a href="https://arxiv.org/pdf/2605.06113v1">LLM服务中数据并行负载均衡瓶颈的大规模在线路由</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>66b09d33c484c8cdae66a76b2d5d23f7</td><td>—</td></tr>
+<tr><td>23</td><td></td><td><a href="https://arxiv.org/pdf/2604.25740v1">MEC网络能效在线任务卸载的量子注意力强化学习(QAROO)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>2cadb9d5d784fa54616cebd53dac784e</td><td>—</td></tr>
+<tr><td>24</td><td></td><td><a href="https://arxiv.org/pdf/2604.28175v1">ML推理服务中的优先级与干扰感知(Strait)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>bc54964048c33c672184200f05846541</td><td>—</td></tr>
+<tr><td>25</td><td></td><td><a href="https://arxiv.org/pdf/2605.02960v1">MoE Prefill 服务中的零冗余开销</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>552f7f22cb8d7f07b3eee257ff46b974</td><td>—</td></tr>
+<tr><td>26</td><td></td><td><a href="https://arxiv.org/pdf/2604.23932v1">OTN上远距离LLM训练的分段速率匹配RDMA方案(MatchRDMA)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>f0022045eced6aa57f599b3811c26504</td><td>—</td></tr>
+<tr><td>27</td><td></td><td><a href="https://arxiv.org/pdf/2605.01837v1">分层多租户系统动态功率分配约束优化(nvPAX)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>6d2b919d34df6ad28efba781d1d3eab7</td><td>—</td></tr>
+<tr><td>28</td><td></td><td><a href="https://arxiv.org/pdf/2604.23139v1">分布式GNN训练运行时自适应节能通信(GreenDyGNN)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>f8fa245c9c360057b9125cd7d217af35</td><td>—</td></tr>
+<tr><td>29</td><td></td><td><a href="https://arxiv.org/pdf/2605.02965v1">分布式数据中心能源管理与AIGC调度协同</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>eb480f3246535ba30c7d1e42aef2d8b8</td><td>—</td></tr>
+<tr><td>30</td><td></td><td><a href="https://arxiv.org/pdf/2604.23310v1">动态环境通用无线数字孪生(RadTwin)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>1e030767bd8cbc1dfc265f6301f53490</td><td>—</td></tr>
+<tr><td>31</td><td></td><td><a href="https://arxiv.org/pdf/2605.03232v1">可再生能源驱动轨道：QoS感知卫星卸载实现可持续空间边缘计算</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>cbcecc669e2cbde556668b35edccc2cd</td><td>—</td></tr>
+<tr><td>32</td><td></td><td><a href="https://arxiv.org/pdf/2604.24088v1">可缩放张量并行LLM训练的中间张量高效通信压缩(TACO)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>559180a43e81b95535eaa38eda53d58b</td><td>—</td></tr>
+<tr><td>33</td><td></td><td><a href="https://arxiv.org/pdf/2605.03561v1">可缩放性能洞察：百亿次级诊断异构框架</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>8464a0d15905dd25ad334138bb6b4aee</td><td>—</td></tr>
+<tr><td>34</td><td></td><td><a href="https://arxiv.org/pdf/2604.27854v1">含SRv6案例的分布式LEO星座模拟器(NetSatBench)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>10ef4e2356e00db6e79e1ebf6cc9d1ac</td><td>—</td></tr>
+<tr><td>35</td><td></td><td><a href="https://arxiv.org/pdf/2605.01094v1">含无线干扰建模的网络化边缘计算轻量模拟器(ncsim)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>06fb8be2a2ea0cc2966649abb6dcab00</td><td>—</td></tr>
+<tr><td>36</td><td></td><td><a href="https://arxiv.org/pdf/2605.02189v1">商用GPU服务器上高效离线LLM推理(PipeMax)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>eddc2c49aa53f8bf600d44b45f963e4c</td><td>—</td></tr>
+<tr><td>37</td><td></td><td><a href="https://arxiv.org/pdf/2605.04333v1">基于MRC和SRv6的弹性AI超级计算机网络</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>3bcfec60f9b78223cfca4b209d8018df</td><td>—</td></tr>
+<tr><td>38</td><td></td><td><a href="https://arxiv.org/pdf/2604.23150v1">基于专家激活模式扩展多节点MoE推理</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>300cb6bcca5ec325806d438af8148962</td><td>—</td></tr>
+<tr><td>39</td><td></td><td><a href="https://arxiv.org/pdf/2605.06055v1">基于池化HBM的MoE推理中免中继缓冲通信</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>a6d38940235f18544b2b412110a6184d</td><td>—</td></tr>
+<tr><td>40</td><td></td><td><a href="https://arxiv.org/pdf/2604.26080v1">基于现场测量的ML高保真5G网络仿真(NeuralEmu)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>3fa700d896ae63f200ed5f202e02462f</td><td>—</td></tr>
+<tr><td>41</td><td></td><td><a href="https://arxiv.org/pdf/2605.06544v1">基于追踪的LLM基础设施基准(CCL-Bench 1.0)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>038fa230feb94729d02f6f15cf126066</td><td>—</td></tr>
+<tr><td>42</td><td></td><td><a href="https://arxiv.org/pdf/2605.05607v1">多GPU上加速MoE的动态交换内计算</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>08457563f792b5e638656e6e36be424b</td><td>—</td></tr>
+<tr><td>43</td><td></td><td><a href="https://arxiv.org/pdf/2605.05888v1">多GPU系统上MoE与硬件加速通信重叠的软件复杂度管理</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>36c8d61bb5076954801509d2c8a094d7</td><td>—</td></tr>
+<tr><td>44</td><td></td><td><a href="https://arxiv.org/pdf/2605.04436v1">多无人机辅助车联网联合轨迹资源卸载优化</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>aca457eeaaa9830a22f02a88b39b0d29</td><td>—</td></tr>
+<tr><td>45</td><td></td><td><a href="https://arxiv.org/pdf/2604.27085v1">多消费级GPU上的高效训练(RoundPipe)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>132f6d0218a63c26f85651288675b2f5</td><td>—</td></tr>
+<tr><td>46</td><td></td><td><a href="https://arxiv.org/pdf/2604.25197v1">多跳分裂学习推理的模型拆分放置与链路优化</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>daec2435ca9d80e55da07e1b4ee6bd3b</td><td>—</td></tr>
+<tr><td>47</td><td></td><td><a href="https://arxiv.org/pdf/2604.25571v1">多跳边缘网络DNN推理分区放置与路由设计</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>ec39a7347832036eb3749d0c1d195244</td><td>—</td></tr>
+<tr><td>48</td><td></td><td><a href="https://arxiv.org/pdf/2604.23519v1">大规模AI和HPC系统低延迟低成本多平面HyperX网络</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>5da594ae9d809331667447a514ea5db5</td><td>—</td></tr>
+<tr><td>49</td><td></td><td><a href="https://arxiv.org/pdf/2605.04478v1">大规模模型训练慢速与挂起异常高精度诊断(CCL-D)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>7fbe8da63e36f6e515f3725461800e52</td><td>—</td></tr>
+<tr><td>50</td><td></td><td><a href="https://arxiv.org/pdf/2605.00515v1">太空专家网络：架构与专家放置(Space-XNet)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>665ed51d3db0082726f121ee66e62f4c</td><td>—</td></tr>
+<tr><td>51</td><td></td><td><a href="https://arxiv.org/pdf/2605.02953v1">并行张量程序的分布式多级分块编译器(DITRON)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>24a76fdf8161c35cf531d408de33f2ea</td><td>—</td></tr>
+<tr><td>52</td><td></td><td><a href="https://arxiv.org/pdf/2605.00681v1">序列到点知识蒸馏的AI数据中心短时负荷预测</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>6966f9729146939a74bd8936e74297a9</td><td>—</td></tr>
+<tr><td>53</td><td></td><td><a href="https://arxiv.org/pdf/2605.05426v1">开放无线电接入网络dApp性能特征分析</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>6303bae08eff386a0abb5caac802f78d</td><td>—</td></tr>
+<tr><td>54</td><td></td><td><a href="https://arxiv.org/pdf/2605.04357v1">异构云GPU上成本高效的多LLM服务(Coral)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>eb07bccfacaeb8ec690c0f775e1fea87</td><td>—</td></tr>
+<tr><td>55</td><td></td><td><a href="https://arxiv.org/pdf/2605.04751v1">弹性网络序贯蒙特卡洛：评估、缓解与生成建模</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>68957db01264809bc62b436af53b0752</td><td>—</td></tr>
+<tr><td>56</td><td></td><td><a href="https://arxiv.org/pdf/2604.25967v1">数字孪生辅助信念状态强化学习用于6G ISAC</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>9fa1b718ba4ff2665911b60fe2d2a522</td><td>—</td></tr>
+<tr><td>57</td><td></td><td><a href="https://arxiv.org/pdf/2605.05581v1">数据中心能耗优化的可扩展数字孪生框架</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>5556c2930e592996b18634d416975c60</td><td>—</td></tr>
+<tr><td>58</td><td></td><td><a href="https://arxiv.org/pdf/2604.26105v1">无线边缘网络上联邦分裂学习的应用感知数字孪生规划</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>c5204efd9a6c4c9aa2167976cfdf321a</td><td>—</td></tr>
+<tr><td>59</td><td></td><td><a href="https://arxiv.org/pdf/2605.04842v1">智能网卡DPU上的通信卸载量化评估</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>adf06eff7e70f0c9d4e9550f8094cfdd</td><td>—</td></tr>
+<tr><td>60</td><td></td><td><a href="https://arxiv.org/pdf/2605.04699v1">最优需求无关与需求感知网络吞吐量的理论分离</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>d9563a147ebd62535dd710ccd6dc12ae</td><td>—</td></tr>
+<tr><td>61</td><td></td><td><a href="https://arxiv.org/pdf/2604.24073v1">最小缩放开销的序列推荐模型分布式训练(FreeScale)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>d1c944b9720a9b3622cdb16381f008cf</td><td>—</td></tr>
+<tr><td>62</td><td></td><td><a href="https://arxiv.org/pdf/2605.06534v1">服务GPU上协作弹性的Agent RL Rollout(ROSE)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>843f329c111302c48e8cc3b41511a16e</td><td>—</td></tr>
+<tr><td>63</td><td>⭐️</td><td><a href="https://arxiv.org/pdf/2605.00686v1">消除多节点超大内核通信中的隐藏序列化</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>4f696e7b0c223e947a9a79202bf60e03</td><td>—</td></tr>
+<tr><td>64</td><td></td><td><a href="https://arxiv.org/pdf/2604.26074v1">直接访问使能的GPU内存卸载优化LLM推理(DAK)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>87e62cca242aa5a543079868d1d2d84f</td><td>—</td></tr>
+<tr><td>65</td><td></td><td><a href="https://arxiv.org/pdf/2605.03035v1">相关故障下虚拟化6G网络退化感知弹性</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>57d5cd8ad6ac7b0505d50cb802bb8376</td><td>—</td></tr>
+<tr><td>66</td><td></td><td><a href="https://arxiv.org/pdf/2605.01989v1">突发容错分布式ML训练的阶段感知有界损失传输(DBLP)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>a27eb0b263c580522e249586da5e9518</td><td>—</td></tr>
+<tr><td>67</td><td></td><td><a href="https://arxiv.org/pdf/2605.03870v1">网络与资源约束下的联邦学习存活性</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>577ccbc19cc93c79b50dc420712c4537</td><td>—</td></tr>
+<tr><td>68</td><td></td><td><a href="https://arxiv.org/pdf/2605.00169v1">网络数字去孪生：数字孪生逆向优化框架</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>97e7583821c2d1f764cae0bdc3c3cba2</td><td>—</td></tr>
+<tr><td>69</td><td></td><td><a href="https://arxiv.org/pdf/2604.28041v1">能效量子增强计算连续体</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>0a3457f513df551000ece581a4f7eb8b</td><td>—</td></tr>
+<tr><td>70</td><td></td><td><a href="https://arxiv.org/pdf/2605.05467v1">自适应张量并行服务分层LLM请求(Nitsum)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>da3d0566c054fb5fa5bba0d9c1064f60</td><td>—</td></tr>
+<tr><td>71</td><td></td><td><a href="https://arxiv.org/pdf/2605.03702v1">自适应路由网络灰度故障发现(SprayCheck)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>be2a8eee312f84da9220adf42d19a2d9</td><td>—</td></tr>
+<tr><td>72</td><td></td><td><a href="https://arxiv.org/pdf/2605.05049v1">资源建模与流水线混合并行实现高效大规模MoE训练(Piper)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>cc6f4b0fdcb81913ae82344e694f926f</td><td>—</td></tr>
+<tr><td>73</td><td></td><td><a href="https://arxiv.org/pdf/2605.02584v1">超越状态机：Agent工具调用序列执行网络流程</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>9f605d1354979cc71481de5afb4eb465</td><td>—</td></tr>
+<tr><td>74</td><td></td><td><a href="https://arxiv.org/pdf/2604.27844v1">通信集合高效无损压缩以加速LLM训练(ZipCCL)</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>ccebe61e88cddf35bec000512ec06d1e</td><td>—</td></tr>
+<tr><td>75</td><td></td><td><a href="https://arxiv.org/pdf/2605.06206v1">通信高效的大语言模型分布式推理：专家联邦</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>4d796edc774c5deb92cf83c6358c3b60</td><td>—</td></tr>
+<tr><td>76</td><td></td><td><a href="https://arxiv.org/pdf/2605.00254v1">重新思考成本高效MoE LLM服务的网络拓扑</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>df790222170955e44d7532d7d552b8d6</td><td>—</td></tr>
+<tr><td>77</td><td></td><td><a href="https://arxiv.org/pdf/2605.02225v1">重新思考流量矩阵补全：估计过程而非条目</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>aed7f30cdaa144127135f3a43a14f8e5</td><td>—</td></tr>
+<tr><td>78</td><td></td><td><a href="https://arxiv.org/pdf/2604.27478v1">面向LEO巨型星座的可扩展SDN：图学习方法</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>2d3993e54ef711b375619f08f59430e6</td><td>—</td></tr>
+<tr><td>79</td><td></td><td><a href="https://arxiv.org/pdf/2605.05628v1">面向多GPU系统LLM张量并行的计算感知交换内计算</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>aa3ad8fa240684a5a1de7a73965ed8cc</td><td>—</td></tr>
+<tr><td>80</td><td></td><td><a href="https://arxiv.org/pdf/2605.01243v1">面向环境变化瞬时检测的LEO卫星网络系统</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>da5f578f6e1672acd237b1a02bbc4a6e</td><td>—</td></tr>
+<tr><td>81</td><td></td><td><a href="https://arxiv.org/pdf/2605.01414v1">面向绿色空天地海一体化网络的动态任务资源调度</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>53be3b4da3e9222569378f6eceb1a4ea</td><td>—</td></tr>
+<tr><td>82</td><td></td><td><a href="https://arxiv.org/pdf/2605.05639v1">面向高效LLM推理的异构HBM-PIM架构与运行时</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>b8613697365883475309a3f106727452</td><td>—</td></tr>
+<tr><td>83</td><td></td><td><a href="https://arxiv.org/pdf/2604.26508v1">高效边云视觉语言模型的渐进式语义通信</a></td><td>数据中心/智算网络</td><td>Data Center / AI Cluster Network</td><td>2a04db81c00b1abe9ac7625f84158b37</td><td>—</td></tr>
+<tr><td>84</td><td>⭐️</td><td><a href="https://arxiv.org/pdf/2604.25317v1">FusionCIM：基于算子融合驱动的存内计算架构加速LLM推理</a></td><td>非数据中心/智算网络</td><td>Hardware Board Design</td><td>2831e603f8da89645743317a013d91a8</td><td>2026-04-28</td></tr>
+<tr><td>85</td><td></td><td><a href="https://arxiv.org/pdf/2605.01931v1">SwiftChannel：面向深度学习5G信道估计的算法-硬件协同设计</a></td><td>非数据中心/智算网络</td><td>Hardware Board Design</td><td>54d2575d2d4fa8452219bedf34557bd8</td><td>2026-05-05</td></tr>
+<tr><td>86</td><td></td><td><a href="https://arxiv.org/pdf/2604.23205v1">Tessera：面向UMA边缘加速器的近线路速率安全权重流式传输</a></td><td>非数据中心/智算网络</td><td>Hardware Board Design</td><td>7210ef9ae1d398458484fded27e6260a</td><td>2026-04-25</td></tr>
+<tr><td>87</td><td></td><td><a href="https://arxiv.org/pdf/2605.04635v1">UniPCB：面向PCB缺陷检测的生成辅助检测框架</a></td><td>非数据中心/智算网络</td><td>Hardware Board Design</td><td>17dbc310fdff37810d6564dcc43fce50</td><td>2026-05-11</td></tr>
+<tr><td>88</td><td></td><td><a href="https://arxiv.org/pdf/2604.27396v1">VitaLLM：基于依赖感知调度的超紧凑三元LLM加速器</a></td><td>非数据中心/智算网络</td><td>Hardware Board Design</td><td>4e9a8d4096c1bfe2bbefc88efe9b4c07</td><td>2026-04-30</td></tr>
+<tr><td>89</td><td></td><td><a href="https://arxiv.org/pdf/2605.02001v1">混合RF/光LEO卫星的吞吐量分析与星载缓冲 sizing</a></td><td>非数据中心/智算网络</td><td>Hardware Board Design</td><td>97b2937a054f6619fb16e7e4e7f15e91</td><td>2026-05-05</td></tr>
+<tr><td>90</td><td>⭐️</td><td><a href="https://arxiv.org/pdf/2605.00038v2">Lottery BP：大规模解锁量子错误解码</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>8e3716dba41804eca35422b2b0ac74a6</td><td>2026-05</td></tr>
+<tr><td>91</td><td></td><td><a href="https://arxiv.org/pdf/2604.26413v1">Quantum Gatekeeper：基于 VQC 密钥派生的多因子上下文绑定图像隐形写</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>6cd4f604e6c0ed887d2858f5a18d88fd</td><td>2026-04</td></tr>
+<tr><td>92</td><td></td><td><a href="https://arxiv.org/pdf/2605.04271v1">分布式纠缠的量子压缩</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>56bb35c88615d7ddbe4065ceb15570d8</td><td>2026-05</td></tr>
+<tr><td>93</td><td></td><td><a href="https://arxiv.org/pdf/2605.02727v1">分布式量子电路优化：全局与本地编码评估</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>f7b855b55364c56c8b5c17043c387450</td><td>2026-05</td></tr>
+<tr><td>94</td><td></td><td><a href="https://arxiv.org/pdf/2605.02571v1">基于 Hermitian 正交性的量子秩度量码构造</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>50e77682efa9c1427302679bd36c45b8</td><td>2026-05</td></tr>
+<tr><td>95</td><td></td><td><a href="https://arxiv.org/pdf/2604.26609v1">基于电路量子程序的概率条件、判定和路径覆盖率</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>480e9bacee33183ee0ca846e5c8ac311</td><td>2026-04</td></tr>
+<tr><td>96</td><td></td><td><a href="https://arxiv.org/pdf/2604.27284v1">基于置换不变码的量子匿名秘密共享</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>6f24a3ed1aef1dafb2782e0046c0c615</td><td>2026-04</td></tr>
+<tr><td>97</td><td></td><td><a href="https://arxiv.org/pdf/2604.24504v1">基于路径和与加权模型计数的量子电路等价检查</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>bd4f2bbf06ff15f62e4c49362da697e6</td><td>2026-04</td></tr>
+<tr><td>98</td><td></td><td><a href="https://arxiv.org/pdf/2605.00246v1">带分布式纯化规划的高保真纠缠路由</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>65c05872ac3786aff2315f0676cc0806</td><td>2026-05</td></tr>
+<tr><td>99</td><td></td><td><a href="https://arxiv.org/pdf/2605.04047v1">最优链路层控制下顺序与同时纠缠交换对比</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>e4d23909f76d8a54660ba17175b37010</td><td>2026-05</td></tr>
+<tr><td>100</td><td></td><td><a href="https://arxiv.org/pdf/2604.25790v1">混合维度量子 MacWilliams 恒等式：异构系统中编码与最大纠缠态的界</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>42d51b751a462c48e0131de2d95453d5</td><td>2026-04</td></tr>
+<tr><td>101</td><td></td><td><a href="https://arxiv.org/pdf/2605.00970v1">移动具身 AI 网络上基础模型的拆分与聚合学习综述</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>22c1686989c5c25d5253b51f25753560</td><td>2026-05</td></tr>
+<tr><td>102</td><td></td><td><a href="https://arxiv.org/pdf/2604.25980v1">边缘系统轻量级量子代理：PQC 与 NOMA 联合资源分配</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>83206e8d3ea48ee123733cb5a61c9a3c</td><td>2026-04</td></tr>
+<tr><td>103</td><td></td><td><a href="https://arxiv.org/pdf/2605.02564v1">通过空间叠加纠缠生成实现分发过程中的纠缠产生</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>fb2faa50a43a3daba17cf592f1cb2142</td><td>2026-05</td></tr>
+<tr><td>104</td><td></td><td><a href="https://arxiv.org/pdf/2604.24243v1">通过线性系统工程实现反作用规避测量与量子非 demolition 变量</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>01db82f5eb526f5f8f6e63335ba89e5c</td><td>2026-04</td></tr>
+<tr><td>105</td><td></td><td><a href="https://arxiv.org/pdf/2604.23756v1">采用物理可接受调度器的量子协议验证</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>0c4ec673f98a91ba6b71b56edd46364f</td><td>2026-04</td></tr>
+<tr><td>106</td><td></td><td><a href="https://arxiv.org/pdf/2604.25026v1">量子 LDPC 码的网络化实现</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>80bcdcf17fa50596eb0cd69c8c49c6e4</td><td>2026-04</td></tr>
+<tr><td>107</td><td></td><td><a href="https://arxiv.org/pdf/2604.26900v1">量子信道酉认证的严格层级</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>75e398da0a50c4101e45d22f6acc7e3c</td><td>2026-04</td></tr>
+<tr><td>108</td><td></td><td><a href="https://arxiv.org/pdf/2604.25194v1">量子增强网络层析成像</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>9b5e80ef0bed03d433fa14758b466b66</td><td>2026-04</td></tr>
+<tr><td>109</td><td></td><td><a href="https://arxiv.org/pdf/2605.03957v1">量子程序测试的随机多样化输入态生成</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>731bf9278b856891b4c55de6e68cf195</td><td>2026-05</td></tr>
+<tr><td>110</td><td></td><td><a href="https://arxiv.org/pdf/2604.24554v1">非对称重复器中量子存储平衡以实现高保真纠缠分发</a></td><td>非数据中心/智算网络</td><td>Quantum Communications</td><td>383ebd79deb9a03bdeebb7dc1daa4f4f</td><td>2026-04</td></tr>
+<tr><td>111</td><td></td><td><a href="https://arxiv.org/pdf/2605.05887v1">ActiveFlowMark：主动带宽水印下Tor匿名性评估</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>a8c1c3fa9e740d890f6ddb24ca93d844</td><td>2026-05-12</td></tr>
+<tr><td>112</td><td></td><td><a href="https://arxiv.org/pdf/2605.00755v2">AdvNet：通过生成对抗环境揭示网络协议性能问题</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>df17c4ecc98dcb09b8ded86e3e018d5e</td><td>2026-05-02</td></tr>
+<tr><td>113</td><td>⭐️</td><td><a href="https://arxiv.org/pdf/2605.01748v1">GATE：面向广域网的GPU加速流量工程</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>e6230f6bdf0ef5f501ed5b5fb3227de1</td><td>2026-05-04</td></tr>
+<tr><td>114</td><td></td><td><a href="https://arxiv.org/pdf/2604.23778v1">NODE：数据平面全网Top-K流检测</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>5f05a271389cde248f3f881794b70e72</td><td>2026-04-28</td></tr>
+<tr><td>115</td><td></td><td><a href="https://arxiv.org/pdf/2605.01454v1">PQC Validator：验证云原生5G核心网的后量子就绪度</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>56f1f31e64a21f0275fe4af2807b706a</td><td>2026-05-03</td></tr>
+<tr><td>116</td><td></td><td><a href="https://arxiv.org/pdf/2604.27589v1">基于CAMARA网关和SDN联合的统一5G-IoT框架</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>cdc7bdb3f9eead235a1b5fdb8576d5c1</td><td>2026-04-27</td></tr>
+<tr><td>117</td><td></td><td><a href="https://arxiv.org/pdf/2605.04448v1">基于多智能体强化学习的LEO卫星网络队列感知韧性路由</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>4836b079dbdc2c8046e17c5728423fea</td><td>2026-05-11</td></tr>
+<tr><td>118</td><td></td><td><a href="https://arxiv.org/pdf/2605.02449v1">基于被动网络流量分析的早期阶段IoT设备识别</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>90a1dd3c9fb4d784e70c721c1eb2ecdd</td><td>2026-05-05</td></tr>
+<tr><td>119</td><td></td><td><a href="https://arxiv.org/pdf/2605.02811v1">工具即行动：面向移动核心网的智能体控制</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>6618af5c3f07d56d72d0d36146d6ce37</td><td>2026-05-06</td></tr>
+<tr><td>120</td><td></td><td><a href="https://arxiv.org/pdf/2605.05793v1">弥合6G鸿沟：通过DSCM使能的点到多点设计扩展可持续ROADM-based IP-over-WDM</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>3c2af742e736a3b39b4992b582f155f5</td><td>2026-05-12</td></tr>
+<tr><td>121</td><td></td><td><a href="https://arxiv.org/pdf/2605.02075v1">弹性光网络大规模动态路由调制与频谱分配的图Transformer与稳定强化学习</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>74ee3ca81f10839b2427d6a464c0a523</td><td>2026-05-04</td></tr>
+<tr><td>122</td><td></td><td><a href="https://arxiv.org/pdf/2605.06319v1">最短路径路由的容量子网设计</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>e59742fe667d699a9a79a690e17958b3</td><td>2026-05-13</td></tr>
+<tr><td>123</td><td></td><td><a href="https://arxiv.org/pdf/2604.24930v1">流量重配置 的收益——多跳场景——第二部分</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>93f0f119f87da8b99c00af97797e7a2b</td><td>2026-04-30</td></tr>
+<tr><td>124</td><td></td><td><a href="https://arxiv.org/pdf/2605.04407v1">评估机器学习模型在入侵检测中的泛化能力</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>f69036bbb0c0e4dfc9373fa6fa75d41f</td><td>2026-05-11</td></tr>
+<tr><td>125</td><td></td><td><a href="https://arxiv.org/pdf/2604.24181v1">通过传输切片选择性关闭IP卡优化功耗</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>9464c5329695945d83e6485c05bbae30</td><td>2026-04-29</td></tr>
+<tr><td>126</td><td></td><td><a href="https://arxiv.org/pdf/2605.04129v1">量子抗攻击网络：原语、协议与最佳实践综述</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>15858a2321399773e364f5434a9c3cbe</td><td>2026-05-11</td></tr>
+<tr><td>127</td><td></td><td><a href="https://arxiv.org/pdf/2605.04250v2">面向OT网络的二进制图像入侵检测：从IoT到Modbus TCP的SPHBI方法扩展</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>3745ffa4993526f18b3f4ca1181399f6</td><td>2026-05-11</td></tr>
+<tr><td>128</td><td></td><td><a href="https://arxiv.org/pdf/2604.25201v1">面向信任驱动传输的行为感知混合架构</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>a3ee6212868f515735886cb63621a1a7</td><td>2026-04-30</td></tr>
+<tr><td>129</td><td></td><td><a href="https://arxiv.org/pdf/2605.02015v1">面向入侵检测的鲁棒可解释分治学习</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>60467b7e72e0558cff8468e2ae957985</td><td>2026-05-04</td></tr>
+<tr><td>130</td><td></td><td><a href="https://arxiv.org/pdf/2605.02519v1">面向网络入侵检测的表格表征学习评估</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>d8dc3f04c8b4f2e85cd79c35cbe28b0d</td><td>2026-05-05</td></tr>
+<tr><td>131</td><td></td><td><a href="https://arxiv.org/pdf/2605.05275v1">面向网络入侵检测系统的新型字节级流到图像编码方法</a></td><td>非数据中心/智算网络</td><td>Traditional Wired Network Communication</td><td>dc003b5ac051fd4d169806f738836588</td><td>2026-05-12</td></tr>
+<tr><td>132</td><td></td><td><a href="https://arxiv.org/pdf/2604.26853v1">A 3GPP Perspective on Spectrum Sharing for the 5G-to-6G Migration: From DSS to MRSS</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>a16093fee2a78c6787d15cc282b25cd6</td><td>—</td></tr>
+<tr><td>133</td><td></td><td><a href="https://arxiv.org/pdf/2605.05059v1">A Comparison Between Co-Located and Distributed MIMO Deployments in OFDM-ISAC Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>46892d2c9d66701e98ddc44122a1ad95</td><td>—</td></tr>
+<tr><td>134</td><td></td><td><a href="https://arxiv.org/pdf/2605.05852v1">A Disaster-Aware Integrated TN-NTN System-Level Simulator for Resilient 6G Wireless Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>18e7333073d39fdc1b5420f66abefbcc</td><td>—</td></tr>
+<tr><td>135</td><td></td><td><a href="https://arxiv.org/pdf/2604.25430v1">A Miniaturized Broadband 1-Bit Coding Reconfigurable Intelligent Surface for NLOS UE Localization and Uplink Communication</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>1ef8ea771202984a938fc92a98bd88f9</td><td>—</td></tr>
+<tr><td>136</td><td></td><td><a href="https://arxiv.org/pdf/2605.00457v2">A Policy-Driven DRL Framework for System-Level Tradeoff Control in NR-U/Wi-Fi Coexistence</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>2b40d9464581361fd952aa0b5c2bb42d</td><td>—</td></tr>
+<tr><td>137</td><td></td><td><a href="https://arxiv.org/pdf/2605.01112v1">AIIM: Adaptive Inter-cell Interference Mitigation for Heterogeneous Multi-vendor 5G O-RAN Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>23ab7642cacb30e2f744e4a6eedcbe4e</td><td>—</td></tr>
+<tr><td>138</td><td></td><td><a href="https://arxiv.org/pdf/2604.23397v1">ARCHES: Adaptive Real-Time Switching of AI Models for the RAN</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>02704c78ffc55dd54bb6dbcbf19bf88c</td><td>—</td></tr>
+<tr><td>139</td><td></td><td><a href="https://arxiv.org/pdf/2605.05055v1">Adaptive Learning Strategies for AoA-Based Outdoor Localization: A Comprehensive Framework</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>bad4fbdae2c3f2cee1ced6835206a117</td><td>—</td></tr>
+<tr><td>140</td><td></td><td><a href="https://arxiv.org/pdf/2604.26741v1">Analytically Characterized Optimal Power Control for Signal-Level-Integrated Sensing, Computing and Communication in Federated Learning</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>efc0e6636ae2d749d1ab1ac758285251</td><td>—</td></tr>
+<tr><td>141</td><td></td><td><a href="https://arxiv.org/pdf/2604.24369v1">Beam Scheduling for Cross-Layer ISAC: A Deep Reinforcement Learning Approach</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>52e88431d8dd5e8a074b8656ca67fa0e</td><td>—</td></tr>
+<tr><td>142</td><td></td><td><a href="https://arxiv.org/pdf/2605.02009v1">Benchmarking Wireless Representations: High-Dimensional vs. Compressed Embeddings for Efficiency and Robustness</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>5b70d6310a2e5747b388fe32a8ffd1dc</td><td>—</td></tr>
+<tr><td>143</td><td></td><td><a href="https://arxiv.org/pdf/2605.00570v1">Beyond Per-Request QoS: Coordinating Industrial Workflows with B5G/6G Network Capabilities</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>94f926a50a91f34fcf8bdb460cedc29b</td><td>—</td></tr>
+<tr><td>144</td><td></td><td><a href="https://arxiv.org/pdf/2605.03382v1">CRT: Collision-Tolerant Residence Time for Deterministic Transmission in LEO Satellite Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>357eae4525071970bf9dae5a831e287a</td><td>—</td></tr>
+<tr><td>145</td><td></td><td><a href="https://arxiv.org/pdf/2604.25641v1">Chorusing Synchronization Signals for Ambient 5G Backscatter</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>4df207fd86dc90f73cd42541de527445</td><td>—</td></tr>
+<tr><td>146</td><td></td><td><a href="https://arxiv.org/pdf/2605.05843v1">Comparative Analysis of Direct-to-Cell (D2C) and 3GPP Non-Terrestrial Networks (NTN) for Global Connectivity</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>0f3f329ea1c7cfa7a39f72dbdc3e55f7</td><td>—</td></tr>
+<tr><td>147</td><td></td><td><a href="https://arxiv.org/pdf/2605.02123v1">Context-Aware Wireless Token Communication via Joint Token Masking and Detection</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>b156a3fbbbbae44339e206db9689d7b7</td><td>—</td></tr>
+<tr><td>148</td><td></td><td><a href="https://arxiv.org/pdf/2605.01777v1">Data driven approach for Outdoor Channel Prediction in 5G and Beyond</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>0661538d2cbe266e88ed32f7dd554eff</td><td>—</td></tr>
+<tr><td>149</td><td></td><td><a href="https://arxiv.org/pdf/2604.24352v1">Data-Driven Adaptive Resource Allocation for Reliable Low-Latency Uplink Communications in Rural Cellular 5G Multi-Connectivity</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>9a2d1bdecadaeb91f2059d49feeac37e</td><td>—</td></tr>
+<tr><td>150</td><td></td><td><a href="https://arxiv.org/pdf/2604.25868v1">Decoding Delay Guarantees of Space Regulated Multiple Access Random Wireless Networks using Successive Interference Cancellation</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>9ccfccdc6baa32bf48b3914a77ab5e07</td><td>—</td></tr>
+<tr><td>151</td><td></td><td><a href="https://arxiv.org/pdf/2604.23901v1">Distributed Electromagnetic Neural Networks for Task-Oriented Semantic Communications</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>ea5a2f54aa6fdfdff6bc3f7ee03543d8</td><td>—</td></tr>
+<tr><td>152</td><td></td><td><a href="https://arxiv.org/pdf/2605.06437v1">Distributed Online Learning for Time-Critical Communication in 6G Industrial Subnetworks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>545667e7b81e92cd122cb743172293f3</td><td>—</td></tr>
+<tr><td>153</td><td></td><td><a href="https://arxiv.org/pdf/2604.25217v1">Dual-Polarized Massive MIMO Based on Precoding for Vehicle-To-Ground Communication in Urban Rail Transit</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>db588d22cd2e3c6b349b2ae879a6e8a8</td><td>—</td></tr>
+<tr><td>154</td><td></td><td><a href="https://arxiv.org/pdf/2605.02416v1">Dueling DDQN-Based Adaptive Multi-Objective Handover Optimization for LEO Satellite Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>cd700c1af9d1460313f7e2be3a2d12af</td><td>—</td></tr>
+<tr><td>155</td><td></td><td><a href="https://arxiv.org/pdf/2605.06275v1">Fluid Antenna Systems Enabling 6G HRLLC With Port Switching Delay</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>023a4a0bdf85bb018616af048f6da4be</td><td>—</td></tr>
+<tr><td>156</td><td></td><td><a href="https://arxiv.org/pdf/2604.24404v1">From Spoofing to Trust: Emergency Alerts Spoofing Testbed and Cross-Cell Verification</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>1baff272cb261fe9e504650a4533dfc8</td><td>—</td></tr>
+<tr><td>157</td><td></td><td><a href="https://arxiv.org/pdf/2604.27571v1">Harnessing the Freedom of Non-Uniformity in Monostatic ISAC with Antenna Flexibility</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>3530742629c46f9bac469eeeb18c8c01</td><td>—</td></tr>
+<tr><td>158</td><td></td><td><a href="https://arxiv.org/pdf/2605.00593v1">Inductive Latent Context Persistence: Closing the Post-Handover Cold Start in 6G Radio Access Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>af17515d03b698ccb04994b3d8b1407a</td><td>—</td></tr>
+<tr><td>159</td><td></td><td><a href="https://arxiv.org/pdf/2604.25018v1">Internet of Everything in the 6G Era: Paradigms, Enablers, Potentials and Future Directions</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>4ef1359955faa1f1c393555679064d27</td><td>—</td></tr>
+<tr><td>160</td><td></td><td><a href="https://arxiv.org/pdf/2605.02542v1">IteRate: Autonomous AI Synthesis of In-Kernel eBPF Wi-Fi Rate Control Algorithms</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>f867dbc14d14ca3fefcddc9a0f6d3da0</td><td>—</td></tr>
+<tr><td>161</td><td></td><td><a href="https://arxiv.org/pdf/2604.24465v1">Large-scale wireless network management via Open-RAN Tandem Apps: Cell on/off switching use case</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>13fb0af1e6f7d508b3f4fe25646cc8b1</td><td>—</td></tr>
+<tr><td>162</td><td></td><td><a href="https://arxiv.org/pdf/2605.01570v1">Neural Equalisers for Highly Compressed Faster-than-Nyquist Signalling: Design, Performance, Complexity and Robustness</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>5f39d4bea13d04ab2bd2b16251ca5e24</td><td>—</td></tr>
+<tr><td>163</td><td></td><td><a href="https://arxiv.org/pdf/2605.02553v1">Noisy Networks, Nosy Neighbors: Simple Privacy Attacks Against Residential Wireless Traffic</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>1e896f2496b5f59a00a287884fd14a67</td><td>—</td></tr>
+<tr><td>164</td><td></td><td><a href="https://arxiv.org/pdf/2604.28153v1">Optimal Transmitter Placement in Realistic Urban Environments</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>d0bf0a0f8b027ce7a74bde9d83ed7f6c</td><td>—</td></tr>
+<tr><td>165</td><td></td><td><a href="https://arxiv.org/pdf/2604.23796v1">Optimizing Information Freshness for Wireless Local Area Networks with Multiple APs</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>209e106aa6c951abbcaf61b55cbdc9fe</td><td>—</td></tr>
+<tr><td>166</td><td></td><td><a href="https://arxiv.org/pdf/2604.23153v1">RANalyzer: Automated Continuous RAN Software Evaluation and Regression Analysis</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>cc870fb868b42b8464b3014a26eadc75</td><td>—</td></tr>
+<tr><td>167</td><td></td><td><a href="https://arxiv.org/pdf/2605.03279v1">RFPrompt: Prompt-Based Expert Adaptation of the Large Wireless Model for Modulation Classification</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>ac9c0f408ad318bdccb9bf8493b1985a</td><td>—</td></tr>
+<tr><td>168</td><td></td><td><a href="https://arxiv.org/pdf/2605.01389v1">RIS Optimization and Scaling Laws in Multi-Operator Systems: Is Quadratic Scaling Achievable?</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>b7a142e287b406a1d550c445a6f95a7a</td><td>—</td></tr>
+<tr><td>169</td><td></td><td><a href="https://arxiv.org/pdf/2605.05541v1">Real-world Latency Analysis of Vehicular Visible Light Communication with Multiple LED Transmitters and an Event-Based Camera</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>46794bb34b7ddbd8849fad4eaedc0489</td><td>—</td></tr>
+<tr><td>170</td><td></td><td><a href="https://arxiv.org/pdf/2605.03558v1">Resource Allocation and AoI-Aware Detection for ISAC with Stacked Intelligent Metasurfaces</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>81d47c7e0153675b035864d92a0c2567</td><td>—</td></tr>
+<tr><td>171</td><td></td><td><a href="https://arxiv.org/pdf/2605.00897v1">SPAT: A Semantic Port-Aware Adaptive-Rate Transmission Protocol for Semantic Communication</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>fc17e8591c1856d42ed423d196103b5f</td><td>—</td></tr>
+<tr><td>172</td><td></td><td><a href="https://arxiv.org/pdf/2604.26278v1">SWE-Bench 5G: Benchmarking AI Coding Agents on Telecom Network Engineering Tasks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>40a1db2802d41fa2bf3e3b6583dc3001</td><td>—</td></tr>
+<tr><td>173</td><td></td><td><a href="https://arxiv.org/pdf/2605.06447v1">Scene-Adaptive Continual Learning for CSI-based Human Activity Recognition with Mixture of Experts</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>b12e4627d1e2dfa9dd5ca7bbdedca305</td><td>—</td></tr>
+<tr><td>174</td><td></td><td><a href="https://arxiv.org/pdf/2604.27626v1">Sensing-Assisted Channel Estimation for Flexible-Antenna Systems: A Unified Framework</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>b15ef035160537731061b13dd2c3c48f</td><td>—</td></tr>
+<tr><td>175</td><td></td><td><a href="https://arxiv.org/pdf/2605.03072v1">Sensitivity Analysis of Tactical Wireless Network Design Under Realistic Operational Constraints</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>d2807372144668e3ee1eecdeae5b91f5</td><td>—</td></tr>
+<tr><td>176</td><td></td><td><a href="https://arxiv.org/pdf/2604.25857v1">Slice Agent: Identifying and Isolating Slices in Shared Open Radio Unit</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>ea4226307818852588de362392e3fd20</td><td>—</td></tr>
+<tr><td>177</td><td></td><td><a href="https://arxiv.org/pdf/2605.02413v1">Spatial-Temporal Learning-Based Distributed Routing for Dynamic LEO Satellite Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>8e26b68dc8952edb43419bbb2a0cea33</td><td>—</td></tr>
+<tr><td>178</td><td></td><td><a href="https://arxiv.org/pdf/2605.01307v1">Spectral- and Energy-efficient Multi-BS Multi-RIS Pinching-antenna Systems: A GNN-based Approach</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>6d6f8d98df74a65036bb91fc58691311</td><td>—</td></tr>
+<tr><td>179</td><td></td><td><a href="https://arxiv.org/pdf/2605.04290v1">StormWave: An Open-Source Portable SDR Platform for Over-the-Air Resilience Evaluation of Terrestrial and Aerial Communications</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>3b5d22f299cbd9bddbc66d3cbae38811</td><td>—</td></tr>
+<tr><td>180</td><td></td><td><a href="https://arxiv.org/pdf/2604.26223v1">StreamGuard: Exploring a 5G Architecture for Efficient, Quality of Experience-Aware Video Conferencing</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>71da16a945e0841425d0e695e63c3aed</td><td>—</td></tr>
+<tr><td>181</td><td></td><td><a href="https://arxiv.org/pdf/2604.24501v1">TARMM: Scaling Delay-Critical Edge AI Offloading in 5G O-RAN via Temporal Graph Mobility Management</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>8f4aac7b391d82049aaecd07c6f9fc11</td><td>—</td></tr>
+<tr><td>182</td><td></td><td><a href="https://arxiv.org/pdf/2605.00249v1">The Resurrection of Spectrum Spreading for 6G and Beyond: From Sinusoids to Chirps</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>ac59b137ca1be33af439abebaa6e2014</td><td>—</td></tr>
+<tr><td>183</td><td></td><td><a href="https://arxiv.org/pdf/2605.01705v1">Toward Resilient 5G Networks: Comparative Analysis of Federated and Centralized Learning for RF Jamming Detection</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>14a4dd6c55e9c6146ee27293e4f21143</td><td>—</td></tr>
+<tr><td>184</td><td></td><td><a href="https://arxiv.org/pdf/2605.02061v1">Toward the Internet of Space Things: Performance Analysis of LEO Satellite Relay Networks using mmWave and sub-THz links</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>11fc86604eaf8999f972c92e7170235f</td><td>—</td></tr>
+<tr><td>185</td><td></td><td><a href="https://arxiv.org/pdf/2605.04829v1">Traffic Chunk Sizing vs. Optical Switching Speed in Future All-Optical Satellite Networks</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>5e4d1020c717653d6ebe927df6bb3e7e</td><td>—</td></tr>
+<tr><td>186</td><td></td><td><a href="https://arxiv.org/pdf/2604.23132v1">UAV Trajectory and Bandwidth Allocation for Efficient Data Collection in Low-Altitude Intelligent IoT: A Hierarchical DRL Approach</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>7db28ed38f1e18f168a31dacff96af9c</td><td>—</td></tr>
+<tr><td>187</td><td></td><td><a href="https://arxiv.org/pdf/2605.05514v1">When Semantic Communication Meets Queueing: Cross-Layer Latency and Task Fidelity Optimization</a></td><td>非数据中心/智算网络</td><td>Wireless Network Communication</td><td>df0e63d464e700add7ebaf22cf8b4862</td><td>—</td></tr>
+</tbody></table>
+<p class='catalog-note'>⭐️ 推荐阅读 8 列详表见 <code>2026-04-25_2026-05-25_paper_catalog.md</code></p>
+</body></html>
